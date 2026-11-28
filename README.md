@@ -14,10 +14,9 @@ cd cisf27
 pnpm install
 ```
 
-1. **Google Apps Script** - segui la [guida](docs/google-apps-script.md) per creare il Form e pubblicare la Web App.
-2. **Configura ambiente** - copia `.env.example` in `.env` e imposta `PUBLIC_GOOGLE_SCRIPT_URL` ([variabili d'ambiente](#variabili-dambiente)).
-3. **Build** - `pnpm run build`. L'output statico è in `dist/`.
-4. **Deploy** - carica `dist/` su Cloudflare Pages, Netlify, o qualsiasi hosting statico. Imposta `PUBLIC_GOOGLE_SCRIPT_URL` come variabile d'ambiente sulla piattaforma.
+1. **Configura ambiente** - copia `.env.example` in `.env` e imposta gli URL delle Web App Google Apps Script e la Site Key pubblica di Cloudflare Turnstile ([variabili d'ambiente](#variabili-dambiente)).
+2. **Build** - `pnpm run build`. L'output statico è in `dist/`.
+3. **Deploy** - carica `dist/` su GitHub Pages (tramite workflow automatico), Cloudflare Pages o Netlify, configurando le variabili `PUBLIC_*` sulla piattaforma.
 
 ---
 
@@ -55,13 +54,7 @@ pnpm install
 ├── package.json
 │
 ├── docs/                       # Documentazione di dettaglio
-│   ├── fink-inlang-setup.md    # Guida architettura e flusso traduzioni Fink
-│   └── google-apps-script.md   # Guida completa setup, deploy e debug Apps Script
-│
-├── google-apps-script/         # Backend contatti (Google Apps Script)
-│   ├── .clasp.json             # Config clasp (scriptId)
-│   ├── appsscript.json         # Manifest GAS
-│   └── Code.js                 # Web App: doPost → Invio email con CC + Google Form
+│   └── fink-inlang-setup.md    # Guida architettura e flusso traduzioni Fink
 │
 ├── public/
 │   ├── favicon.ico
@@ -181,14 +174,9 @@ Modifica `.env` con gli URL dei deployment Google Apps Script e la Site Key pubb
 
 ---
 
-## Google Apps Script (modulo contatti)
+## Backend Serverless (Google Apps Script)
 
-Il backend del form contatti risiede in [`google-apps-script/`](google-apps-script/) e gestisce la verifica anti-spam **Cloudflare Turnstile**, il rate-limiting e l'invio immediato di un'email formattata tramite `MailApp.sendEmail` all'indirizzo istituzionale **`cisf27@ai-sf.it`**, con impostazione automatica del `replyTo` del mittente e **CC dinamico** configurato tramite **Script Properties** (`CC_MAP_JSON` e `FALLBACK_CC`, senza esporre indirizzi personali nel codice sorgente).
-
-Se configurata la proprietà `FORM_ID`, i messaggi vengono inoltre archiviati come risposte in un Google Form di riserva.
-
-> 📖 **Guida Completa di Setup, Deploy e Risoluzione Errori:**  
-> Consulta [`docs/google-apps-script.md`](./docs/google-apps-script.md) per istruzioni dettagliate su autorizzazioni OAuth, deploy come Web App, test diagnostici e gestione con `clasp`.
+I backend serverless del **Modulo Contatti** (`PUBLIC_GOOGLE_SCRIPT_URL`) e del **Modulo Candidature** (`PUBLIC_REGISTRATION_SCRIPT_URL`), inclusa la verifica server-side **Cloudflare Turnstile** e il rate-limiting, sono gestiti e distribuiti tramite il repository dedicato del Comitato Organizzatore (`ai-sf/cisf27-backend`).
 
 ---
 

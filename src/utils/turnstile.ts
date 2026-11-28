@@ -9,6 +9,8 @@ interface TurnstileRenderOptions {
 	action?: string;
 	appearance?: 'always' | 'execute' | 'interaction-only';
 	execution?: 'render' | 'execute';
+	retry?: 'auto' | 'never';
+	'refresh-expired'?: 'auto' | 'manual' | 'never';
 	callback?: (token: string) => void;
 	'error-callback'?: (errorCode?: string) => boolean | void;
 	'expired-callback'?: () => void;
@@ -17,7 +19,6 @@ interface TurnstileRenderOptions {
 
 interface TurnstileApi {
 	render: (container: HTMLElement | string, options: TurnstileRenderOptions) => string;
-	execute: (container?: HTMLElement | string, options?: Partial<TurnstileRenderOptions>) => void;
 	reset: (widgetId?: string) => void;
 	remove: (widgetId?: string) => void;
 }
@@ -28,18 +29,8 @@ declare global {
 	}
 }
 
-interface WidgetCallbacks {
-	onSuccess: ((token: string) => void) | null;
-	onError: ((reason: string) => void) | null;
-}
-
-interface MountedWidget {
-	widgetId: string;
-	callbacks: WidgetCallbacks;
-}
-
 let scriptLoadPromise: Promise<TurnstileApi> | null = null;
-const mountedWidgets = new WeakMap<HTMLElement, MountedWidget>();
+const activeWidgetByContainer = new WeakMap<HTMLElement, string>();
 
 export function hasTurnstileConfigured(): boolean {
 	return TURNSTILE_SITE_KEY.length > 0;
@@ -63,7 +54,7 @@ function loadTurnstileApi(timeoutMs = 12000): Promise<TurnstileApi> {
 			scriptLoadPromise = null;
 			reject(
 				new Error(
-					'Impossibile caricare la verifica anti-bot Cloudflare (timeout). Disattiva eventuali blocchi script / ad-blocker per questa pagina e riprova: i tuoi dati non sono andati persi.'
+					'Impossibile caricare la verifica anti-bot Cloudflare (timeout). Disattiva eventuali ad-blocker per questa pagina e clicca di nuovo Invia: i tuoi dati sono salvi.'
 				)
 			);
 		}, timeoutMs);
@@ -86,7 +77,11 @@ function loadTurnstileApi(timeoutMs = 12000): Promise<TurnstileApi> {
 				if (!finishResolve()) {
 					window.clearTimeout(timerId);
 					scriptLoadPromise = null;
-					reject(new Error('Libreria Cloudflare Turnstile non inizializzata. Riprova.'));
+					reject(
+						new Error(
+							'Libreria Cloudflare Turnstile non inizializzata. Clicca di nuovo Invia: i tuoi dati sono salvi.'
+						)
+					);
 				}
 			});
 			existing.addEventListener('error', () => {
@@ -95,7 +90,7 @@ function loadTurnstileApi(timeoutMs = 12000): Promise<TurnstileApi> {
 				existing.remove();
 				reject(
 					new Error(
-						'Impossibile caricare la verifica anti-bot Cloudflare. Disattiva eventuali ad-blocker o protezioni restrittive del browser e riprova: i tuoi dati sono salvi.'
+						'Impossibile caricare la verifica anti-bot Cloudflare. Disattiva eventuali ad-blocker e clicca di nuovo Invia: i tuoi dati sono salvi.'
 					)
 				);
 			});
@@ -111,7 +106,11 @@ function loadTurnstileApi(timeoutMs = 12000): Promise<TurnstileApi> {
 			if (!finishResolve()) {
 				window.clearTimeout(timerId);
 				scriptLoadPromise = null;
-				reject(new Error('Libreria Cloudflare Turnstile non disponibile dopo il caricamento.'));
+				reject(
+					new Error(
+						'Libreria Cloudflare Turnstile non disponibile dopo il caricamento. Clicca di nuovo Invia.'
+					)
+				);
 			}
 		};
 		script.onerror = () => {
@@ -120,7 +119,7 @@ function loadTurnstileApi(timeoutMs = 12000): Promise<TurnstileApi> {
 			script.remove();
 			reject(
 				new Error(
-					'Impossibile contattare Cloudflare Turnstile. Disattiva eventuali ad-blocker / estensioni anti-tracking per questa pagina e clicca di nuovo Invia: i tuoi dati sono salvi.'
+					'Impossibile contattare Cloudflare Turnstile. Disattiva eventuali ad-blocker per questa pagina e clicca di nuovo Invia: i tuoi dati sono salvi.'
 				)
 			);
 		};
@@ -130,10 +129,104 @@ function loadTurnstileApi(timeoutMs = 12000): Promise<TurnstileApi> {
 	return scriptLoadPromise;
 }
 
+function requestSingleTurnstileToken(
+	api: TurnstileApi,
+	container: HTMLElement,
+	action: string,
+	challengeTimeoutMs: number
+): Promise<string> {
+	cleanupTurnstileContainer(container);
+
+	return new Promise<string>((resolve, reject) => {
+		let settled = false;
+
+		const finish = (fn: () => void) => {
+			if (settled) return;
+			settled = true;
+			window.clearTimeout(timerId);
+			queueMicrotask(() => cleanupTurnstileContainer(container));
+			fn();
+		};
+
+		const timerId = window.setTimeout(() => {
+			finish(() =>
+				reject(
+					new Error(
+						'Verifica di sicurezza Cloudflare scaduta (attesa oltre 90 secondi). Se era comparsa la spunta sopra il pulsante, clicca semplicemente di nuovo Invia: i tuoi dati sono salvi.'
+					)
+				)
+			);
+		}, challengeTimeoutMs);
+
+		try {
+			const widgetId = api.render(container, {
+				sitekey: TURNSTILE_SITE_KEY,
+				action,
+				appearance: 'interaction-only',
+				execution: 'render',
+				retry: 'auto',
+				'refresh-expired': 'never',
+				callback: (token: string) => {
+					const trimmed = token?.trim() ?? '';
+					if (!trimmed) {
+						finish(() =>
+							reject(
+								new Error(
+									'Token anti-bot vuoto ricevuto da Cloudflare. Clicca di nuovo Invia: i tuoi dati sono salvi.'
+								)
+							)
+						);
+						return;
+					}
+					finish(() => resolve(trimmed));
+				},
+				'error-callback': (code?: string) => {
+					finish(() =>
+						reject(
+							new Error(
+								`Verifica anti-bot Cloudflare non riuscita${code ? ` (codice ${code})` : ''}. Clicca di nuovo Invia tra un istante: i tuoi dati sono salvi.`
+							)
+						)
+					);
+					return true;
+				},
+				'expired-callback': () => {
+					finish(() =>
+						reject(
+							new Error(
+								'Il controllo di sicurezza è scaduto: clicca semplicemente di nuovo Invia. I tuoi dati sono salvi.'
+							)
+						)
+					);
+				},
+				'timeout-callback': () => {
+					finish(() =>
+						reject(
+							new Error(
+								'Tempo scaduto per la spunta di sicurezza Cloudflare: clicca di nuovo Invia. I tuoi dati sono salvi.'
+							)
+						)
+					);
+				},
+			});
+			activeWidgetByContainer.set(container, widgetId);
+		} catch (renderErr) {
+			finish(() =>
+				reject(
+					new Error(
+						(renderErr as Error).message ||
+							'Impossibile avviare la verifica di sicurezza Cloudflare. Clicca di nuovo Invia: i tuoi dati sono salvi.'
+					)
+				)
+			);
+		}
+	});
+}
+
 /**
- * Obtains a fresh, single-use Cloudflare Turnstile token on demand (`execution: 'execute'`,
- * `appearance: 'interaction-only'`). Returns `''` immediately if `PUBLIC_TURNSTILE_SITE_KEY`
- * is not configured so local development and fallback deployments never break.
+ * Obtains a fresh, single-use Cloudflare Turnstile token on demand by mounting a brand-new
+ * explicit widget (`execution: 'render'`, `appearance: 'interaction-only'`) and tearing it down
+ * immediately once resolved. Supports unlimited sequential submissions without reloading the page.
  */
 export async function obtainTurnstileToken(
 	container: HTMLElement | null,
@@ -146,107 +239,33 @@ export async function obtainTurnstileToken(
 
 	if (!container) {
 		throw new Error(
-			'Contenitore di verifica anti-bot non pronto nella pagina. Riprova tra un istante.'
+			'Contenitore di verifica anti-bot non pronto nella pagina. Clicca di nuovo Invia: i tuoi dati sono salvi.'
 		);
 	}
 
 	const api = await loadTurnstileApi();
 
-	let mounted = mountedWidgets.get(container);
-	if (!mounted) {
-		const callbacks: WidgetCallbacks = {
-			onSuccess: null,
-			onError: null,
-		};
-		const widgetId = api.render(container, {
-			sitekey: TURNSTILE_SITE_KEY,
-			action,
-			appearance: 'interaction-only',
-			execution: 'execute',
-			callback: (token: string) => {
-				callbacks.onSuccess?.(token);
-			},
-			'error-callback': (code?: string) => {
-				callbacks.onError?.(
-					`Verifica anti-bot Cloudflare non riuscita${code ? ` (codice ${code})` : ''}. Riprova tra qualche secondo.`
-				);
-				return true;
-			},
-			'expired-callback': () => {
-				callbacks.onError?.('Il controllo di sicurezza è scaduto: clicca di nuovo Invia.');
-			},
-			'timeout-callback': () => {
-				callbacks.onError?.(
-					'Tempo scaduto per la spunta di sicurezza Cloudflare: clicca di nuovo Invia.'
-				);
-			},
+	try {
+		return await requestSingleTurnstileToken(api, container, action, challengeTimeoutMs);
+	} catch (firstErr) {
+		// One automatic silent retry after 350ms handles transient iframe/widget hiccups on repeated sends
+		await new Promise((r) => window.setTimeout(r, 350));
+		return requestSingleTurnstileToken(api, container, action, challengeTimeoutMs).catch(() => {
+			throw firstErr;
 		});
-		mounted = { widgetId, callbacks };
-		mountedWidgets.set(container, mounted);
 	}
-
-	const activeWidget = mounted;
-
-	return new Promise<string>((resolve, reject) => {
-		const timerId = window.setTimeout(() => {
-			activeWidget.callbacks.onSuccess = null;
-			activeWidget.callbacks.onError = null;
-			try {
-				api.reset(activeWidget.widgetId);
-			} catch {
-				// Ignore widget reset errors
-			}
-			reject(
-				new Error(
-					'Verifica di sicurezza Cloudflare scaduta (attesa oltre 90 secondi). Se è comparsa la casella di verifica sopra il pulsante, spuntala e clicca di nuovo Invia: i tuoi dati sono salvi.'
-				)
-			);
-		}, challengeTimeoutMs);
-
-		activeWidget.callbacks.onSuccess = (token: string) => {
-			window.clearTimeout(timerId);
-			activeWidget.callbacks.onSuccess = null;
-			activeWidget.callbacks.onError = null;
-			resolve(token);
-		};
-
-		activeWidget.callbacks.onError = (reason: string) => {
-			window.clearTimeout(timerId);
-			activeWidget.callbacks.onSuccess = null;
-			activeWidget.callbacks.onError = null;
-			try {
-				api.reset(activeWidget.widgetId);
-			} catch {
-				// Ignore widget reset errors
-			}
-			reject(new Error(reason));
-		};
-
-		try {
-			api.reset(activeWidget.widgetId);
-			api.execute(activeWidget.widgetId);
-		} catch (execErr) {
-			window.clearTimeout(timerId);
-			activeWidget.callbacks.onSuccess = null;
-			activeWidget.callbacks.onError = null;
-			reject(
-				new Error(
-					(execErr as Error).message ||
-						'Impossibile avviare la verifica di sicurezza Cloudflare. Riprova.'
-				)
-			);
-		}
-	});
 }
 
 export function cleanupTurnstileContainer(container: HTMLElement | null): void {
-	if (!container || typeof window === 'undefined' || !window.turnstile) return;
-	const mounted = mountedWidgets.get(container);
-	if (!mounted) return;
-	try {
-		window.turnstile.remove?.(mounted.widgetId);
-	} catch {
-		// Ignore cleanup errors
+	if (!container || typeof window === 'undefined') return;
+	const widgetId = activeWidgetByContainer.get(container);
+	if (widgetId && window.turnstile) {
+		try {
+			window.turnstile.remove(widgetId);
+		} catch {
+			// Ignore widget removal errors
+		}
 	}
-	mountedWidgets.delete(container);
+	activeWidgetByContainer.delete(container);
+	container.replaceChildren();
 }
