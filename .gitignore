@@ -13,9 +13,11 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-# environment variables
+# environment variables & local OAuth tokens (never commit!)
 .env
-.env.production
+.env.*
+!.env.example
+.clasprc.json
 
 # macOS-specific files
 .DS_Store

@@ -13,6 +13,15 @@
 
 	type Status = { variant: 'success' | 'error'; heading: string; message: string } | null;
 
+	interface ContactDraft {
+		nome: string;
+		email: string;
+		oggettoIndex: number;
+		messaggio: string;
+	}
+
+	const CONTACT_DRAFT_STORAGE_KEY = 'cisf27_contact_draft_v1';
+
 	interface FormTranslations {
 		heroHeading?: string;
 		heroSubtitle?: string;
@@ -51,6 +60,7 @@
 	let email = $state('');
 	let oggetto = $state<string>('');
 	let messaggio = $state('');
+	let draftLoaded = $state(false);
 	let submitting = $state(false);
 	let status = $state<Status>(null);
 	let formEl = $state<HTMLFormElement | null>(null);
@@ -84,7 +94,35 @@
 		altro: 4,
 	};
 
+	function clearSavedDraft() {
+		if (typeof window === 'undefined') return;
+		try {
+			window.sessionStorage.removeItem(CONTACT_DRAFT_STORAGE_KEY);
+		} catch {
+			// Ignore storage errors in private/restricted browsers
+		}
+	}
+
 	onMount(() => {
+		try {
+			const rawDraft = window.sessionStorage.getItem(CONTACT_DRAFT_STORAGE_KEY);
+			if (rawDraft) {
+				const parsed = JSON.parse(rawDraft) as Partial<ContactDraft>;
+				if (typeof parsed.nome === 'string') nome = parsed.nome;
+				if (typeof parsed.email === 'string') email = parsed.email;
+				if (typeof parsed.messaggio === 'string') messaggio = parsed.messaggio;
+				if (
+					typeof parsed.oggettoIndex === 'number' &&
+					parsed.oggettoIndex >= 0 &&
+					subjectValues[parsed.oggettoIndex]
+				) {
+					oggetto = subjectValues[parsed.oggettoIndex];
+				}
+			}
+		} catch {
+			// Ignore malformed draft
+		}
+
 		const params = new SvelteURLSearchParams(window.location.search);
 		const raw = params.get('oggetto') ?? params.get('tipo') ?? params.get('azione');
 		if (raw) {
@@ -98,6 +136,27 @@
 				formEl?.scrollIntoView({ behavior: 'smooth', block: 'center' });
 			}
 		}
+
+		draftLoaded = true;
+	});
+
+	// Persist draft in sessionStorage while typing so even a manual page reload never loses the message
+	$effect(() => {
+		if (!draftLoaded || typeof window === 'undefined') return;
+		if (status?.variant === 'success') return;
+
+		const oggettoIndex = oggetto ? subjectValues.indexOf(oggetto) : -1;
+		const hasAnyInput = Boolean(nome || email || oggettoIndex !== -1 || messaggio);
+		try {
+			if (!hasAnyInput) {
+				window.sessionStorage.removeItem(CONTACT_DRAFT_STORAGE_KEY);
+			} else {
+				const draft: ContactDraft = { nome, email, oggettoIndex, messaggio };
+				window.sessionStorage.setItem(CONTACT_DRAFT_STORAGE_KEY, JSON.stringify(draft));
+			}
+		} catch {
+			// Ignore storage quota errors
+		}
 	});
 
 	function reset() {
@@ -107,6 +166,7 @@
 		messaggio = '';
 		submitting = false;
 		status = null;
+		clearSavedDraft();
 	}
 
 	async function handleSubmit(e: SubmitEvent) {
@@ -134,6 +194,7 @@
 			const result = await contactForm(data, locale);
 
 			if (result.success) {
+				clearSavedDraft();
 				status = {
 					variant: 'success',
 					heading: tForm?.successHeading ?? 'Messaggio inviato!',
@@ -162,18 +223,10 @@
 	<h2 class="card-title mb-6 text-2xl">{tForm?.formHeading}</h2>
 
 	<form bind:this={formEl} onsubmit={handleSubmit} class="fieldset">
-		{#if status}
+		{#if status?.variant === 'success'}
 			<div class="animate-fade-in-up flex flex-col items-center gap-3 py-4 text-center">
-				<div
-					class="flex size-16 items-center justify-center rounded-full {status.variant === 'success'
-						? 'bg-success/10'
-						: 'bg-error/10'}"
-				>
-					{#if status.variant === 'success'}
-						<CircleCheck class="text-success size-9" />
-					{:else}
-						<CircleX class="text-error size-9" />
-					{/if}
+				<div class="bg-success/10 flex size-16 items-center justify-center rounded-full">
+					<CircleCheck class="text-success size-9" />
 				</div>
 
 				<div>
@@ -181,7 +234,7 @@
 					<p class="text-base-content/60 mt-1 text-sm">{status.message}</p>
 				</div>
 
-				<button class="btn btn-primary btn-outline" onclick={reset}>
+				<button type="button" class="btn btn-primary btn-outline" onclick={reset}>
 					<RotateCcw class="size-4 shrink-0" />
 					{tForm?.resetButton ?? 'Invia un altro'}
 				</button>
@@ -248,6 +301,16 @@
 					class="textarea validator w-full focus:textarea-primary"></textarea>
 				<p class="validator-hint hidden">{tForm?.messageValidationHint}</p>
 			</fieldset>
+
+			{#if status?.variant === 'error'}
+				<div role="alert" class="alert alert-error my-2 text-sm">
+					<CircleX class="size-5 shrink-0" />
+					<div>
+						<p class="font-bold">{status.heading}</p>
+						<p>{status.message}</p>
+					</div>
+				</div>
+			{/if}
 
 			<div bind:this={turnstileContainerEl} class="my-1 flex justify-center"></div>
 
