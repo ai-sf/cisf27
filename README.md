@@ -135,7 +135,8 @@ Tutti i comandi vanno eseguiti dalla **root del progetto**.
 | `pnpm run check:i18n`       | Controlla la validità JSON e la parità delle chiavi i18n                    |
 | `pnpm run inlang:check`     | Valida le traduzioni con inlang CLI (sintassi, markup, variabili)           |
 | `pnpm run typecheck`        | Controlla i tipi con `astro check` e `svelte-check`                         |
-| `pnpm run check`            | `check:i18n` + `flint` + `typecheck` (da eseguire prima di ogni commit)     |
+| `pnpm run check`            | `check:i18n` + `format:check` + `lint` + `typecheck` (sola verifica)        |
+| `pnpm run check:fix`        | `flint` + `check:i18n` + `typecheck` (corregge e poi verifica)              |
 | `pnpm run lint`             | Controlla il codice con ESLint                                              |
 | `pnpm run lint:fix`         | Corregge automaticamente i problemi ESLint                                  |
 | `pnpm run format`           | Controlla la formattazione con Prettier                                     |

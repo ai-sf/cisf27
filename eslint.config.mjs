@@ -60,7 +60,7 @@ export default [
 		name: 'astro-specific-rules',
 		files: ['**/*.astro'],
 		rules: {
-			'astro/no-set-html-directive': 'warn',
+			'astro/no-set-html-directive': 'error',
 		},
 	},
 
