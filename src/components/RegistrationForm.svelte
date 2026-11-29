@@ -1780,10 +1780,44 @@
 							</div>
 						</div>
 						<p class="mt-3 text-[11px] text-gray-500">
-							Il modulo si sbloccherà automaticamente allo scoccare dell'orario ufficiale
-							(sincronizzato con il server).
+							Il modulo si sbloccherà automaticamente allo scoccare dell'orario ufficiale.
 						</p>
 					{/if}
+
+					<div
+						class="mx-auto mt-6 max-w-2xl rounded-xl border border-amber-200 bg-amber-50/70 p-4 text-left text-xs leading-relaxed text-amber-950 sm:text-sm"
+					>
+						Nel frattempo puoi consultare già i Criteri di Selezione e il Codice Etico ufficiali
+						della Conferenza!
+					</div>
+
+					<div class="mt-6 flex flex-wrap items-center justify-center gap-2.5">
+						<a
+							href={criteriPageUrl}
+							class="btn btn-primary btn-sm min-h-11 rounded-xl px-4 text-xs font-bold text-white"
+						>
+							<ExternalLink class="size-4" />
+							Pagina Criteri &amp; Etica
+						</a>
+						<a
+							href={criteriPdfUrl}
+							target="_blank"
+							rel="noopener noreferrer"
+							class="btn btn-primary btn-outline btn-sm min-h-11 rounded-xl px-4 text-xs font-bold"
+						>
+							<FileText class="size-4" />
+							PDF Criteri Ufficiali
+						</a>
+						<a
+							href={codiceEticoPdfUrl}
+							target="_blank"
+							rel="noopener noreferrer"
+							class="btn btn-secondary btn-outline btn-sm min-h-11 rounded-xl px-4 text-xs font-bold"
+						>
+							<FileText class="size-4" />
+							PDF Codice Etico
+						</a>
+					</div>
 				</div>
 			{:else if gateState === 'closed'}
 				<!-- STATO: CANDIDATURE CHIUSE -->
@@ -1885,6 +1919,34 @@
 							>Stay tuned!</strong
 						>
 					</p>
+
+					<div class="mt-6 flex flex-wrap items-center justify-center gap-2.5">
+						<a
+							href={criteriPageUrl}
+							class="btn btn-primary btn-sm min-h-11 rounded-xl px-4 text-xs font-bold text-white"
+						>
+							<ExternalLink class="size-4" />
+							Pagina Criteri &amp; Etica
+						</a>
+						<a
+							href={criteriPdfUrl}
+							target="_blank"
+							rel="noopener noreferrer"
+							class="btn btn-primary btn-outline btn-sm min-h-11 rounded-xl px-4 text-xs font-bold"
+						>
+							<FileText class="size-4" />
+							PDF Criteri Ufficiali
+						</a>
+						<a
+							href={codiceEticoPdfUrl}
+							target="_blank"
+							rel="noopener noreferrer"
+							class="btn btn-secondary btn-outline btn-sm min-h-11 rounded-xl px-4 text-xs font-bold"
+						>
+							<FileText class="size-4" />
+							PDF Codice Etico
+						</a>
+					</div>
 
 					<!-- AREA RISERVATA TESTER -->
 					<div class="mt-8 border-t border-gray-200/80 pt-5">
