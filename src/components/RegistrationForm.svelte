@@ -1787,8 +1787,8 @@
 					<div
 						class="mx-auto mt-6 max-w-2xl rounded-xl border border-amber-200 bg-amber-50/70 p-4 text-left text-xs leading-relaxed text-amber-950 sm:text-sm"
 					>
-						Nel frattempo puoi consultare già i Criteri di Selezione e il
-						Codice Etico ufficiali della Conferenza!
+						Nel frattempo puoi consultare già i Criteri di Selezione e il Codice Etico ufficiali
+						della Conferenza!
 					</div>
 
 					<div class="mt-6 flex flex-wrap items-center justify-center gap-2.5">
