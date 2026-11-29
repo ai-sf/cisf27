@@ -60,8 +60,7 @@ export const pageLinks: PageLink[] = [
 	homeLink,
 	aboutLink,
 	sponsorLink,
-	// TO-DO: uncomment on Monday morning (30 Nov)
-	// criteriLink,
+	criteriLink,
 	programLink,
 	// TO-DO: uncomment once Tesi page is revised
 	// tesiLink,
@@ -88,12 +87,11 @@ export function getPageLinks(locale: string = 'it'): PageLink[] {
 			href: resolveHref(pl.sponsor?.href ?? p.sponsor?.href ?? '/sponsor', locale),
 			icon: sponsorLink.icon,
 		},
-		// TO-DO: uncomment on Monday morning (30 Nov)
-		/* {
+		{
 			name: pl.criteri?.name ?? criteriLink.name,
 			href: resolveHref(pl.criteri?.href ?? p.criteri?.href ?? '/criteri', locale),
 			icon: criteriLink.icon,
-		}, */
+		},
 		{
 			name: pl.program?.name ?? programLink.name,
 			href: resolveHref(pl.program?.href ?? p.program?.href ?? '/programma', locale),
