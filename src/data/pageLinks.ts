@@ -58,13 +58,14 @@ export const contactLink: PageLink = {
 
 export const pageLinks: PageLink[] = [
 	homeLink,
-	sponsorLink,
-	programLink,
-	structuresLink,
-	tesiLink,
-	// TO-DO: uncomment after official criteria confirmation
-	// 	criteriLink,
 	aboutLink,
+	sponsorLink,
+	// TO-DO: uncomment on Monday morning (30 Nov)
+	// criteriLink,
+	programLink,
+	// TO-DO: uncomment once Tesi page is revised
+	// tesiLink,
+	structuresLink,
 	contactLink,
 ] as const;
 
@@ -78,35 +79,36 @@ export function getPageLinks(locale: string = 'it'): PageLink[] {
 			icon: homeLink.icon,
 		},
 		{
+			name: pl.about?.name ?? aboutLink.name,
+			href: resolveHref(pl.about?.href ?? p.about?.href ?? '/chi-siamo', locale),
+			icon: aboutLink.icon,
+		},
+		{
 			name: pl.sponsor?.name ?? sponsorLink.name,
 			href: resolveHref(pl.sponsor?.href ?? p.sponsor?.href ?? '/sponsor', locale),
 			icon: sponsorLink.icon,
 		},
-		{
-			name: pl.program?.name ?? programLink.name,
-			href: resolveHref(pl.program?.href ?? p.program?.href ?? '/programma', locale),
-			icon: programLink.icon,
-		},
-		{
-			name: pl.structures?.name ?? structuresLink.name,
-			href: resolveHref(pl.structures?.href ?? p.structures?.href ?? '/strutture', locale),
-			icon: structuresLink.icon,
-		},
-		{
-			name: pl.tesi?.name ?? tesiLink.name,
-			href: resolveHref(pl.tesi?.href ?? p.tesi?.href ?? '/tesi', locale),
-			icon: tesiLink.icon,
-		},
-		// TO-DO: uncomment after official criteria confirmation
+		// TO-DO: uncomment on Monday morning (30 Nov)
 		/* {
 			name: pl.criteri?.name ?? criteriLink.name,
 			href: resolveHref(pl.criteri?.href ?? p.criteri?.href ?? '/criteri', locale),
 			icon: criteriLink.icon,
 		}, */
 		{
-			name: pl.about?.name ?? aboutLink.name,
-			href: resolveHref(pl.about?.href ?? p.about?.href ?? '/chi-siamo', locale),
-			icon: aboutLink.icon,
+			name: pl.program?.name ?? programLink.name,
+			href: resolveHref(pl.program?.href ?? p.program?.href ?? '/programma', locale),
+			icon: programLink.icon,
+		},
+		// TO-DO: uncomment once Tesi page is revised
+		/* {
+			name: pl.tesi?.name ?? tesiLink.name,
+			href: resolveHref(pl.tesi?.href ?? p.tesi?.href ?? '/tesi', locale),
+			icon: tesiLink.icon,
+		}, */
+		{
+			name: pl.structures?.name ?? structuresLink.name,
+			href: resolveHref(pl.structures?.href ?? p.structures?.href ?? '/strutture', locale),
+			icon: structuresLink.icon,
 		},
 		{
 			name: pl.contact?.name ?? contactLink.name,
@@ -151,18 +153,57 @@ export function getPageLink(
 				return { name: id, href: resolveHref(id) };
 		}
 	}
-	const links = getPageLinks(locale);
-	const ids = [
-		'home',
-		'sponsor',
-		'program',
-		'structures',
-		'tesi',
-		// TO-DO: uncomment after official criteria confirmation
-		// 'criteri',
-		'about',
-		'contact',
-	];
-	const idx = ids.indexOf(id);
-	return idx !== -1 ? links[idx] : { name: id, href: resolveHref(id, locale) };
+	const { pageLinksData: pl } = getCmsData(locale);
+	switch (id) {
+		case 'home':
+			return {
+				name: pl.home?.name ?? homeLink.name,
+				href: resolveHref(pl.home?.href ?? p.home?.href ?? '/', locale),
+				icon: homeLink.icon,
+			};
+		case 'about':
+			return {
+				name: pl.about?.name ?? aboutLink.name,
+				href: resolveHref(pl.about?.href ?? p.about?.href ?? '/chi-siamo', locale),
+				icon: aboutLink.icon,
+			};
+		case 'sponsor':
+			return {
+				name: pl.sponsor?.name ?? sponsorLink.name,
+				href: resolveHref(pl.sponsor?.href ?? p.sponsor?.href ?? '/sponsor', locale),
+				icon: sponsorLink.icon,
+			};
+		case 'criteri':
+			return {
+				name: pl.criteri?.name ?? criteriLink.name,
+				href: resolveHref(pl.criteri?.href ?? p.criteri?.href ?? '/criteri', locale),
+				icon: criteriLink.icon,
+			};
+		case 'program':
+			return {
+				name: pl.program?.name ?? programLink.name,
+				href: resolveHref(pl.program?.href ?? p.program?.href ?? '/programma', locale),
+				icon: programLink.icon,
+			};
+		case 'tesi':
+			return {
+				name: pl.tesi?.name ?? tesiLink.name,
+				href: resolveHref(pl.tesi?.href ?? p.tesi?.href ?? '/tesi', locale),
+				icon: tesiLink.icon,
+			};
+		case 'structures':
+			return {
+				name: pl.structures?.name ?? structuresLink.name,
+				href: resolveHref(pl.structures?.href ?? p.structures?.href ?? '/strutture', locale),
+				icon: structuresLink.icon,
+			};
+		case 'contact':
+			return {
+				name: pl.contact?.name ?? contactLink.name,
+				href: resolveHref(pl.contact?.href ?? p.contact?.href ?? '/contatto', locale),
+				icon: contactLink.icon,
+			};
+		default:
+			return { name: id, href: resolveHref(id, locale) };
+	}
 }
