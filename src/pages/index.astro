@@ -203,7 +203,7 @@ const aboutCardEntries = [
 				</p>
 
 				<div
-					class="animate-fade-in-up-d2 mb-16 flex flex-col items-center justify-center gap-4 sm:flex-row"
+					class="animate-fade-in-up-d2 mb-4 flex flex-col items-center justify-center gap-4 sm:flex-row"
 				>
 					<a
 						href={programLink.href}
@@ -212,6 +212,17 @@ const aboutCardEntries = [
 						<CalendarDays class="size-5" />
 						{home.programButton}
 						<ChevronRight class="size-5" />
+					</a>
+				</div>
+				<div
+					class="animate-fade-in-up-d2 mb-16 flex flex-col items-center justify-center gap-4 sm:flex-row"
+				>
+					<a
+						href={registerHref}
+						class="btn btn-primary btn-lg shadow-primary/25 hover:shadow-primary/40 card-interactive glow-hover gap-2 shadow-xl"
+					>
+						<Handshake class="size-5" />
+						{home.registerButton}
 					</a>
 				</div>
 
