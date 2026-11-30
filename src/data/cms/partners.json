@@ -3,7 +3,7 @@
     "aisf": {
       "name": "Associazione Italiana Studenti di Fisica",
       "shortName": "AISF",
-      "description": "L'Associazione Italiana Studenti di Fisica è un'associazione no-profit con finalità culturali nata nel 2014 con l'obiettivo di creare un network nazionale tra studenti di Fisica e promuovere la scienza e, in particolare, la Fisica. Conta oltre 1500 membri suddivisi in 21 Comitati Locali nelle principali università italiane.",
+      "description": "L'Associazione Italiana Studenti di Fisica è un'associazione no-profit con finalità culturali nata nel 2014 con l'obiettivo di creare un network nazionale tra studenti di Fisica e promuovere la scienza e, in particolare, la Fisica. Conta oltre 1000 membri suddivisi in 21 Comitati Locali nelle principali università italiane.",
       "category": "organizzatore",
       "image": "../assets/images/partners/aisf.png",
       "link": "https://ai-sf.it"
@@ -91,14 +91,6 @@
       "category": "patrocinio",
       "image": "../assets/images/partners/logo-consbo.png",
       "link": "https://consbo.it"
-    },
-    {
-      "name": "#Plastic-freER — Regione Emilia-Romagna",
-      "shortName": "#Plastic-freER",
-      "description": "CISF27 aderisce alla strategia regionale #Plastic-freER per la riduzione e l'eliminazione della plastica monouso.",
-      "category": "sostenibilita",
-      "image": "../assets/images/partners/plasticfreeemiliaromagna.png",
-      "link": "https://ambiente.regione.emilia-romagna.it/it/rifiuti/rifiuti/economia-circolare/strategia-plasticfreer-1"
     }
   ]
 }
