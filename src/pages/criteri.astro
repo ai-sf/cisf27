@@ -225,7 +225,7 @@ const pillarStyleMap: Record<
 	<!-- =================================================================== -->
 	<!-- SEZIONE 1: SINTESI VISIVA DEI CRITERI PUBBLICI DI SELEZIONE         -->
 	<!-- =================================================================== -->
-	<section id="criteri-selezione" class="bg-base-200/50 py-20 lg:py-24">
+	<section id="criteri-selezione" class="bg-base-200/50 scroll-mt-20 py-20 lg:py-24">
 		<div class="container mx-auto px-4 lg:px-8">
 			<div class="reveal mx-auto mb-14 max-w-3xl text-center">
 				<SectionBadge icon={ClipboardCheck} label={selection?.badge} badgeClass="badge-primary" />
@@ -295,7 +295,7 @@ const pillarStyleMap: Record<
 								<p class="text-base-content/80 leading-relaxed">
 									<strong>{accommodation?.extraQuota?.title}</strong>{' '}
 									{accommodation?.extraQuota?.beforeLink}<a
-										href={aboutLink.href}
+										href={`${aboutLink.href}#comitato`}
 										class="link link-primary font-semibold">{accommodation?.extraQuota?.linkText}</a
 									>{accommodation?.extraQuota?.afterLink}
 								</p>
@@ -328,7 +328,7 @@ const pillarStyleMap: Record<
 									<span>
 										<strong>{automaticallyAdmitted?.ocItem?.title}</strong>{
 											automaticallyAdmitted?.ocItem?.beforeLink
-										}<a href={aboutLink.href} class="link link-primary font-medium"
+										}<a href={`${aboutLink.href}#comitato`} class="link link-primary font-medium"
 											>{automaticallyAdmitted?.ocItem?.linkText}</a
 										>{automaticallyAdmitted?.ocItem?.afterLink}
 									</span>
@@ -621,7 +621,7 @@ const pillarStyleMap: Record<
 	<!-- =================================================================== -->
 	<!-- SEZIONE 2: IL CODICE ETICO DI CISF27 BOLOGNA                        -->
 	<!-- =================================================================== -->
-	<section id="codice-etico" class="bg-base-100 py-20 lg:py-24">
+	<section id="codice-etico" class="bg-base-100 scroll-mt-20 py-20 lg:py-24">
 		<div class="container mx-auto px-4 lg:px-8">
 			<div class="reveal mx-auto mb-12 max-w-3xl text-center">
 				<SectionBadge icon={ShieldCheck} label={ethics?.badge} badgeClass="badge-secondary" />
@@ -716,7 +716,7 @@ const pillarStyleMap: Record<
 			</div>
 
 			<!-- Box Contatti Riservati dei Coordinatori Generali -->
-			<div id="contatti-riservati" class="reveal mx-auto mt-14 max-w-5xl">
+			<div id="contatti-riservati" class="reveal mx-auto mt-14 max-w-5xl scroll-mt-24">
 				<div
 					class="card card-border border-secondary/35 from-secondary/10 via-base-100 to-primary/10 bg-linear-to-br shadow-md"
 				>
