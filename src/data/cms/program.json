@@ -1,6 +1,6 @@
 {
   "heroHeading": "Il Programma",
-  "heroSubtitle": "5 giorni di sessioni scientifiche, visite ai laboratori, divulgazione aperta alla cittadinanza e momenti associativi tra Bologna e provincia",
+  "heroSubtitle": "5 giorni di sessioni scientifiche, visite ai centri di ricerca, divulgazione aperta alla Cittadinanza e momenti associativi tra Bologna e Provincia",
   "scheduleNotice": "Il programma è in fase di perfezionamento: gli orari e la collocazione di singoli interventi potranno subire lievi variazioni in base alla disponibilità dei relatori.",
   "jumpLabs": "Visite ai Laboratori",
   "jumpVenues": "Mappa Rapida Sedi",
@@ -62,7 +62,7 @@
     {
       "id": "difa",
       "when": "Lunedì 19 aprile",
-      "name": "Aula Magna DIFA (UniBo)",
+      "name": "Aula Magna DIFA (Unibo)",
       "detail": "Via Irnerio, 46 · Accoglienza pomeridiana, Apertura e Plenaria",
       "href": "/strutture#struttura-difa",
       "icon": "graduation-cap"
@@ -78,7 +78,7 @@
     {
       "id": "cnr",
       "when": "Mercoledì 21 – Venerdì 23 aprile",
-      "name": "CNR — Area della Ricerca",
+      "name": "CNR — Area di Ricerca",
       "detail": "Via Piero Gobetti, 101 · Sede principale dei lavori congressuali e AGA",
       "href": "/strutture#sede-principale",
       "icon": "building-2"
@@ -142,7 +142,7 @@
         },
         {
           "title": "Trasferimento verso San Giovanni in Persiceto",
-          "description": "Spostamento coordinato in treno regionale da Bologna Centrale (~20 minuti + 10 minuti a piedi) e navette dedicate dai poli extraurbani."
+          "description": ""
         },
         {
           "time": "13:30 - 14:30",
@@ -161,10 +161,10 @@
         {
           "time": "18:00 - 20:00",
           "title": "Conferenza Divulgativa Aperta al Pubblico",
-          "description": "Incontro pomeridiano aperto gratuitamente anche alla cittadinanza a San Giovanni in Persiceto."
+          "description": "Incontro pomeridiano aperto gratuitamente anche alla Cittadinanza a San Giovanni in Persiceto."
         },
         {
-          "title": "Rientro in Treno a Bologna e Serata Libera"
+          "title": "Rientro a Bologna e Serata Libera"
         }
       ]
     },
@@ -176,7 +176,7 @@
         {
           "time": "09:00 - 13:00",
           "title": "Parallel Sessions & Talk degli Studenti",
-          "description": "I partecipanti selezionati presentano i propri lavori di tesi (triennale, magistrale o dottorato) e progetti di ricerca nelle sale dell'Area della Ricerca CNR."
+          "description": "Alcuni partecipanti di CISF27, selezionati dagli organizzatori, presentano negli spazi del CNR i loro lavori di tesi, di ricerca o di progetti scientifici o divulgativi ai loro colleghi: è un'occasione per conoscere gli ultimi orizzonti per giovanə fisicə, ma anche per farsi un'idea di come sia strutturato il lavoro di tesi triennale o magistrale in fisica, o un lavoro di dottorato."
         },
         {
           "time": "09:00 - 13:00",
@@ -190,7 +190,7 @@
         {
           "time": "14:30 - 20:00",
           "title": "AGA — Assemblea Generale Annuale AISF",
-          "description": "Il momento associativo centrale dell'anno per discutere il futuro di AISF ed eleggere il nuovo Comitato Esecutivo nazionale."
+          "description": "Il momento associativo centrale dell'anno per discutere il futuro di AISF ed eleggere il nuovo Comitato Esecutivo dell'Associazione."
         },
         {
           "time": "20:00 - 22:00",
@@ -214,7 +214,7 @@
         {
           "time": "11:00 - 13:00",
           "title": "Tavola Rotonda — Energia e Traiettorie della Fisica",
-          "description": "Dialogo a più voci sulle grandi sfide energetiche e sulle molteplici carriere scientifiche e tecnologiche per fisiche e fisici."
+          "description": "Dialogo a più voci sulle grandi sfide energetiche e sulle molteplici carriere scientifiche e tecnologiche per fisicə."
         },
         {
           "time": "13:00 - 14:00",
@@ -255,7 +255,7 @@
         {
           "time": "14:30 - 16:30",
           "title": "Cerimonia di Chiusura",
-          "description": "Restituzione conclusiva delle cinque giornate bolognesi, saluti istituzionali e ringraziamenti a relatori, partner, enti patrocinanti e partecipanti."
+          "description": "Restituzione finale, ripercorrendo i momenti che avranno reso CISF27 indimenticabile. Grande occasione anche per ringraziare tutti coloro che avranno partecipato alla realizzazione dell'evento."
         }
       ]
     }

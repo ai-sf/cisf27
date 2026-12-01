@@ -1,6 +1,6 @@
 {
-  "heroHeading": "Sponsor, Patrocini & Partner",
-  "heroSubtitle": "Le istituzioni, gli enti di ricerca e le aziende che rendono possibile CISF27 e sostengono 170 giovani talenti della fisica da tutta Italia",
+  "heroHeading": "Patrocini, Sponsor & Partner",
+  "heroSubtitle": "Le istituzioni, gli enti di ricerca e le aziende che rendono possibile CISF27 e sostengono 170 giovani talenti di fisica da tutta Italia",
   "jumpOrganizers": "Organizzato da",
   "jumpPatronage": "Patrocini",
   "jumpSustainability": "#Plastic-freER",
@@ -9,7 +9,7 @@
   "tiersBadge": "Opportunità per Aziende ed Enti",
   "tiersHeading": "Formule di ",
   "tiersGradientWord": "Sponsorship",
-  "tiersSubtitle": "Sei modalità flessibili per incontrare oltre 170 studentesse, studenti e dottorandi in fisica da 21 atenei italiani durante 5 giorni a Bologna.",
+  "tiersSubtitle": "Sei modalità flessibili per incontrare oltre 170 studentə e dottorandə in fisica da 21 atenei italiani durante 5 giorni a Bologna.",
   "tiersNote": "Tutte le formule sono modulabili sulle esigenze del partner. I loghi degli sponsor aziendali ed enti sostenitori vengono pubblicati progressivamente alla perfezione degli accordi.",
   "tiersActionBtn": "Richiedi una Proposta Dedicata",
   "tiers": {
@@ -47,8 +47,8 @@
       "name": "Bronze Sponsor",
       "contribution": "€200 – €1.000",
       "benefits": {
-        "0": "Distribuzione di gadget e brochure nei Welcome Kit consegnati a tutti gli iscritti",
-        "1": "Presenza del logo sul sito web e sui materiali ufficiali della conferenza",
+        "0": "Distribuzione di gadget e brochure nei Welcome Kit consegnati a tuttə lə iscrittə",
+        "1": "Presenza del logo sul sito web e sui materiali ufficiali della Conferenza",
         "2": "Ringraziamento istituzionale e menzione sui canali dell'evento"
       }
     },
@@ -73,8 +73,8 @@
   },
   "ctaHeading": "Diventa ",
   "ctaGradientWord": "Sponsor",
-  "ctaSupport": "Supporta la comunità degli studenti di fisica e ottieni visibilità con oltre 170 studenti da tutta Italia.",
-  "ctaDossier": "Contattaci per ricevere informazioni ulteriori sulle opzioni di sponsorizzazione e prenotare una riunione con dei membri del comitato organizzatore.",
+  "ctaSupport": "Supporta la comunità degli studenti di fisica e ottieni visibilità con oltre 170 studentə da tutta Italia.",
+  "ctaDossier": "Contattaci per ricevere informazioni ulteriori sulle opzioni di sponsorizzazione e prenotare una riunione con dei membri del Comitato Organizzatore.",
   "ctaButton": "Sponsorizza CISF27",
   "ctaContact": "Contattaci",
   "downloadBadge": "Press Kit",
