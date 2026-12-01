@@ -130,7 +130,7 @@ const quickNavItems = [
 														<div class="bg-secondary/30 group-hover:bg-secondary/60 h-3 w-3 rounded-full transition-colors" />
 													</div>
 
-													<div class="bg-base-200/40 border-base-300/30 group-hover:border-secondary/20 group-hover:bg-secondary/5 flex-1 rounded-xl border p-3 transition-all sm:p-4">
+													<div class="bg-base-200/40 border-base-300/30 group-hover:border-secondary/20 group-hover:bg-secondary/5 min-w-0 flex-1 rounded-xl border p-3 transition-all sm:p-4">
 														{time && (
 															<span class="text-secondary/70 mb-1 block font-mono text-xs font-medium sm:hidden">
 																{time}
@@ -292,7 +292,7 @@ const quickNavItems = [
 							return (
 								<a
 									href={targetHref}
-									class="card card-border border-info/30 bg-base-100/90 hover:border-primary/50 card-interactive group flex-row items-center gap-4 p-5 no-underline"
+									class="card card-border border-info/30 bg-base-100/90 hover:border-primary/50 card-interactive group min-w-0 flex-row items-center gap-4 p-5 no-underline"
 								>
 									<div class="from-info/20 to-primary/20 flex size-12 shrink-0 items-center justify-center rounded-xl bg-linear-to-br">
 										<ItemIcon class="text-primary size-6" />
