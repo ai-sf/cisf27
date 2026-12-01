@@ -161,14 +161,6 @@
     "isContact": false
   },
   {
-    "name": "Gaia Gamberini",
-    "role": "responsabile-grafico",
-    "bio": "",
-    "bioEn": "",
-    "isCommittee": true,
-    "isContact": false
-  },
-  {
     "name": "Alessandro Amalfitani",
     "role": "responsabile-webapp-av",
     "image": "../assets/images/committee/aleama.png",
@@ -191,40 +183,6 @@
     "isContact": false
   },
   {
-    "name": "Stefania Velcea",
-    "role": "collaboratore-organizzativo",
-    "bio": "",
-    "bioEn": "",
-    "isCommittee": true,
-    "isContact": false
-  },
-  {
-    "name": "Lorenzo Galeotti",
-    "role": "collaboratore-organizzativo",
-    "email": "lorenzo.galetto@ai-sf.it",
-    "bio": "",
-    "bioEn": "",
-    "isCommittee": true,
-    "isContact": false
-  },
-  {
-    "name": "Filippo Lorenzo Marziano",
-    "role": "collaboratore-organizzativo",
-    "email": "filippolorenzo.marziano@ai-sf.it",
-    "bio": "",
-    "bioEn": "",
-    "isCommittee": true,
-    "isContact": false
-  },
-  {
-    "name": "Alida Castagnoli",
-    "role": "collaboratore-organizzativo",
-    "bio": "",
-    "bioEn": "",
-    "isCommittee": true,
-    "isContact": false
-  },
-  {
     "name": "Francesco Lombardi",
     "role": "team-webdev",
     "email": "francesco.lombardi@ai-sf.it",
@@ -238,7 +196,7 @@
     "handle": "RolerGit",
     "github": "https://github.com/RolerGit",
     "role": "web-developer",
-    "image": "../assets/images/committee/rolergit-r.png",
+    "image": "../assets/images/committee/rolergit-rv.png",
     "bio": "",
     "bioEn": "",
     "isCommittee": true,
