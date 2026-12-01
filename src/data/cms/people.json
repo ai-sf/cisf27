@@ -169,6 +169,17 @@
     "isContact": false
   },
   {
+    "name": "Alessandro Amalfitani",
+    "role": "responsabile-webapp-av",
+    "image": "../assets/images/committee/aleama.png",
+    "email": "alessandro.amalfitani@ai-sf.it",
+    "phone": "+39 3917587874",
+    "bio": "",
+    "bioEn": "",
+    "isCommittee": true,
+    "isContact": false
+  },
+  {
     "name": "Vittoria Fedecostante",
     "role": "collaboratore-organizzativo",
     "image": "../assets/images/committee/vittoria-fedecostante.jpg",
@@ -180,28 +191,8 @@
     "isContact": false
   },
   {
-    "name": "Alessandro Amalfitani",
-    "role": "collaboratore-organizzativo",
-    "image": "../assets/images/committee/aleama.png",
-    "email": "alessandro.amalfitani@ai-sf.it",
-    "phone": "+39 3917587874",
-    "bio": "",
-    "bioEn": "",
-    "isCommittee": true,
-    "isContact": false
-  },
-  {
     "name": "Stefania Velcea",
     "role": "collaboratore-organizzativo",
-    "bio": "",
-    "bioEn": "",
-    "isCommittee": true,
-    "isContact": false
-  },
-  {
-    "name": "Francesco Lombardi",
-    "role": "collaboratore-organizzativo",
-    "email": "francesco.lombardi@ai-sf.it",
     "bio": "",
     "bioEn": "",
     "isCommittee": true,
@@ -228,6 +219,15 @@
   {
     "name": "Alida Castagnoli",
     "role": "collaboratore-organizzativo",
+    "bio": "",
+    "bioEn": "",
+    "isCommittee": true,
+    "isContact": false
+  },
+  {
+    "name": "Francesco Lombardi",
+    "role": "team-webdev",
+    "email": "francesco.lombardi@ai-sf.it",
     "bio": "",
     "bioEn": "",
     "isCommittee": true,

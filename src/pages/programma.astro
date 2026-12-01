@@ -67,7 +67,7 @@ const quickNavItems = [
 		<div class="container mx-auto px-4 lg:px-8">
 			{
 				programData.scheduleNotice && (
-					<div class="border-info/30 bg-base-100/85 text-base-content/75 mx-auto mb-10 flex max-w-4xl items-start gap-3 rounded-2xl border px-5 py-4 text-sm shadow-xs">
+					<div class="border-info/30 bg-base-100/80 text-base-content/60 mx-auto mb-10 flex max-w-4xl items-start gap-3 rounded-2xl border px-5 py-4 text-sm shadow-xs">
 						<Info class="text-info mt-0.5 size-5 shrink-0" />
 						<p class="leading-relaxed">{programData.scheduleNotice}</p>
 					</div>
@@ -138,9 +138,7 @@ const quickNavItems = [
 														)}
 														<h3 class="text-base-content/90 mb-1 font-bold">{section.title}</h3>
 														{section.description && (
-															<p class="text-base-content/60 text-sm leading-relaxed">
-																{section.description}
-															</p>
+															<p class="text-base-content/50 text-sm">{section.description}</p>
 														)}
 														{(() => {
 															const linkedStructure = structId
@@ -202,7 +200,7 @@ const quickNavItems = [
 					label={programData.labsBadge}
 					badgeClass="badge-primary"
 				/>
-				<h2 class="group mb-4 text-3xl font-bold sm:text-4xl md:text-5xl">
+				<h2 class="group mb-4 text-4xl font-bold md:text-5xl">
 					<a
 						href="#laboratori"
 						class="inline-flex flex-wrap items-center justify-center gap-2 no-underline"
@@ -218,7 +216,7 @@ const quickNavItems = [
 						/>
 					</a>
 				</h2>
-				<p class="text-base-content/70 mb-4 text-base leading-relaxed sm:text-lg">
+				<p class="text-base-content/60 mb-4 text-lg leading-relaxed">
 					{programData.labsSubtitle}
 				</p>
 				{
@@ -242,9 +240,9 @@ const quickNavItems = [
 									<div class="from-primary/20 to-info/20 mb-4 flex size-12 items-center justify-center rounded-xl bg-linear-to-br">
 										<LabIcon class="text-primary size-6" />
 									</div>
-									<h3 class="card-title text-lg leading-snug">{lab.name}</h3>
-									<p class="text-secondary text-xs font-semibold">{lab.institution}</p>
-									<p class="text-base-content/65 mt-2 text-sm leading-relaxed">{lab.description}</p>
+									<h3 class="text-base-content/90 mb-1 text-lg font-bold">{lab.name}</h3>
+									<p class="text-secondary text-xs font-medium">{lab.institution}</p>
+									<p class="text-base-content/60 mt-2 text-sm leading-relaxed">{lab.description}</p>
 								</div>
 							</div>
 						);
@@ -264,7 +262,7 @@ const quickNavItems = [
 						label={programData.locationBadge}
 						badgeClass="badge-info"
 					/>
-					<h2 class="group mb-4 text-3xl font-bold sm:text-4xl">
+					<h2 class="group mb-4 text-4xl font-bold">
 						<a
 							href="#sedi"
 							class="inline-flex flex-wrap items-center justify-center gap-2 no-underline"
@@ -280,7 +278,7 @@ const quickNavItems = [
 							/>
 						</a>
 					</h2>
-					<p class="text-base-content/65 mx-auto max-w-2xl text-base">
+					<p class="text-base-content/60 mx-auto max-w-2xl text-lg">
 						{programData.locationSubtitle}
 					</p>
 				</div>
@@ -300,15 +298,15 @@ const quickNavItems = [
 										<ItemIcon class="text-primary size-6" />
 									</div>
 									<div class="min-w-0 flex-1">
-										<span class="text-info block text-xs font-bold tracking-wide uppercase">
+										<span class="text-info block text-xs font-semibold tracking-wide uppercase">
 											{item.when}
 										</span>
 										<h3 class="text-base-content/90 mt-0.5 truncate text-base font-bold">
 											{item.name}
 										</h3>
-										<p class="text-base-content/60 mt-0.5 text-xs leading-snug">{item.detail}</p>
+										<p class="text-base-content/50 mt-0.5 text-xs leading-snug">{item.detail}</p>
 									</div>
-									<ArrowRight class="text-base-content/35 group-hover:text-primary size-4 shrink-0 transition-transform group-hover:translate-x-1" />
+									<ArrowRight class="text-base-content/35 group-hover:text-info size-4 shrink-0 transition-transform group-hover:translate-x-1" />
 								</a>
 							);
 						})
@@ -318,7 +316,7 @@ const quickNavItems = [
 				<div class="mt-10 text-center">
 					<a
 						href={structuresLink.href}
-						class="btn btn-primary shadow-primary/20 hover:shadow-primary/35 gap-2 shadow-lg"
+						class="btn btn-info shadow-info/20 hover:shadow-info/35 gap-2 shadow-lg"
 					>
 						<MapPin class="size-4 shrink-0" />
 						<span>{programData.locationExploreBtn ?? structuresLink.name}</span>

@@ -16,6 +16,7 @@ import {
 	ArrowRight,
 	Mail,
 	Leaf,
+	Shield,
 	ShieldCheck,
 	ExternalLink,
 	Hash,
@@ -26,6 +27,7 @@ import cisfLogo from '../assets/images/logo.png';
 import uniboPhotoImage from '../assets/images/structures/unibo.jpg';
 import plasticFreerLogo from '../assets/images/partners/plasticfreeemiliaromagna.png';
 import SectionBadge from '../components/SectionBadge.astro';
+import SectionQuickNav from '../components/SectionQuickNav.astro';
 import GradientSpan from '../components/GradientSpan.astro';
 import Image3D from '../components/Image3D.astro';
 import CTASection from '../components/CTASection.astro';
@@ -53,6 +55,15 @@ const registerHref = resolveHref('/iscrizione', locale);
 
 const plasticFreerExternalUrl =
 	'https://ambiente.regione.emilia-romagna.it/it/rifiuti/rifiuti/economia-circolare/strategia-plasticfreer-1';
+
+const homeQuickNav = [
+	{ href: '#info-rapide', label: home.jumpInfo, icon: Info },
+	{ href: '#about', label: home.jumpAbout, icon: Star },
+	{ href: '#programma', label: home.jumpProgram, icon: CalendarDays },
+	{ href: '#registrati', label: home.jumpRegister, icon: Handshake },
+	{ href: '#sostenibilita', label: home.jumpSustainability, icon: Leaf },
+	{ href: '#patrocini', label: home.jumpPatronage, icon: Shield },
+];
 
 interface InfoCard {
 	href: string;
@@ -239,6 +250,10 @@ const aboutCardEntries = [
 							</div>
 						))
 					}
+				</div>
+
+				<div class="animate-fade-in-up-d3 mt-4">
+					<SectionQuickNav items={homeQuickNav} />
 				</div>
 
 				<div class="relative h-24 w-full">
@@ -523,7 +538,7 @@ const aboutCardEntries = [
 									/>
 								</a>
 							</h2>
-							<p class="text-base-content/75 mb-6 leading-relaxed">
+							<p class="text-base-content/60 mb-6 leading-relaxed">
 								{home.sustainabilityText}
 							</p>
 							<div class="flex flex-wrap items-center justify-center gap-3 lg:justify-start">

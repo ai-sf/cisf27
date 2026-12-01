@@ -21,6 +21,7 @@ import SectionBadge from '../components/SectionBadge.astro';
 import GradientSpan from '../components/GradientSpan.astro';
 import { getCmsData, getLocale, sponsor as baseSponsor } from '../data/cms';
 import { getPageLink } from '../data/pageLinks.ts';
+import { getPartnerCategories, getPartners } from '../data/partners.ts';
 import { resolveIcon } from '../utils/helpers.ts';
 
 const locale = getLocale(Astro);
@@ -41,9 +42,22 @@ const downloadHref = isExternal
 		? rawDownloadUrl
 		: `${base}${rawDownloadUrl.startsWith('/') ? '' : '/'}${rawDownloadUrl}`;
 
+const allPartners = getPartners(locale);
+const extraSponsorCategories = getPartnerCategories(locale).filter(
+	(cat) =>
+		!['organizzatore', 'patrocinio', 'contributo', 'sostenibilita'].includes(cat.id) &&
+		allPartners.some((p) => p.category === cat.id)
+);
+
 const quickNavItems = [
 	{ href: '#organizzatori', label: sponsor.jumpOrganizers, icon: Building2 },
 	{ href: '#patrocini', label: sponsor.jumpPatronage, icon: Shield },
+	{ href: '#contributi', label: sponsor.jumpContribution, icon: Heart },
+	...extraSponsorCategories.map((cat) => ({
+		href: `#${cat.id}`,
+		label: cat.title,
+		icon: cat.icon,
+	})),
 	{ href: '#sostenibilita', label: sponsor.jumpSustainability, icon: Leaf },
 	{ href: '#diventa-sponsor', label: sponsor.jumpTiers, icon: Star },
 	{ href: '#press-kit', label: sponsor.jumpPressKit, icon: Download },
@@ -114,7 +128,7 @@ const baseTiers = baseSponsor.tiers ?? [];
 		<div class="container mx-auto px-4 lg:px-8">
 			<div class="mx-auto mb-14 max-w-3xl text-center">
 				<SectionBadge icon={Star} label={sponsor.tiersBadge} badgeClass="badge-warning" />
-				<h2 class="group mb-4 text-3xl font-bold sm:text-4xl md:text-5xl">
+				<h2 class="group mb-4 text-4xl font-bold md:text-5xl">
 					<a
 						href="#diventa-sponsor"
 						class="inline-flex flex-wrap items-center justify-center gap-2 no-underline"
@@ -130,7 +144,7 @@ const baseTiers = baseSponsor.tiers ?? [];
 						/>
 					</a>
 				</h2>
-				<p class="text-base-content/70 text-base leading-relaxed sm:text-lg">
+				<p class="text-base-content/60 text-lg leading-relaxed">
 					{sponsor.tiersSubtitle}
 				</p>
 			</div>
@@ -151,7 +165,7 @@ const baseTiers = baseSponsor.tiers ?? [];
 						return (
 							<article
 								class:list={[
-									'card card-border bg-base-200/45 card-interactive flex h-full flex-col',
+									'card card-border bg-base-200/50 card-interactive flex h-full flex-col',
 									style.border,
 								]}
 							>
@@ -165,16 +179,16 @@ const baseTiers = baseSponsor.tiers ?? [];
 										>
 											<TierIcon class:list={['size-6', style.iconColor]} />
 										</div>
-										<span class:list={['badge badge-sm font-bold', style.badge]}>
+										<span class:list={['badge badge-sm font-semibold', style.badge]}>
 											{tier.contribution}
 										</span>
 									</div>
 
-									<h3 class="card-title mb-3 text-xl">{tier.name}</h3>
+									<h3 class="text-base-content/90 mb-3 text-xl font-bold">{tier.name}</h3>
 
-									<ul class="border-base-300/60 mt-auto space-y-2.5 border-t pt-4 text-xs sm:text-sm">
+									<ul class="border-base-300/60 mt-auto space-y-2.5 border-t pt-4 text-sm">
 										{benefitList.map((benefit) => (
-											<li class="text-base-content/80 flex items-start gap-2 leading-relaxed">
+											<li class="text-base-content/60 flex items-start gap-2 leading-relaxed">
 												<CircleCheck class:list={['mt-0.5 size-4 shrink-0', style.iconColor]} />
 												<span>{benefit}</span>
 											</li>

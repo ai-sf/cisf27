@@ -50,6 +50,8 @@
       "people-roles/responsabile-sponsor": "./src/data/locales/{locale}/people-roles/responsabile-sponsor.json",
       "people-roles/responsabile-tema": "./src/data/locales/{locale}/people-roles/responsabile-tema.json",
       "people-roles/responsabile-tesoreria": "./src/data/locales/{locale}/people-roles/responsabile-tesoreria.json",
+      "people-roles/responsabile-webapp-av": "./src/data/locales/{locale}/people-roles/responsabile-webapp-av.json",
+      "people-roles/team-webdev": "./src/data/locales/{locale}/people-roles/team-webdev.json",
       "people-roles/web-developer": "./src/data/locales/{locale}/people-roles/web-developer.json",
       "pricing": "./src/data/locales/{locale}/pricing.json",
       "program": "./src/data/locales/{locale}/program.json",

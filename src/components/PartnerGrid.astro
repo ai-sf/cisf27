@@ -31,13 +31,12 @@ const sectionIdMap: Record<string, string> = {
 ---
 
 {
-	hasPartners.map((cat, idx) => {
+	hasPartners.map((cat) => {
 		const catPartners = partners.filter((p) => p.category === cat.id);
 		const CatIcon = cat.icon;
 		const sectionId = sectionIdMap[cat.id] ?? cat.id;
-		const bgClass = idx % 2 === 0 ? 'bg-base-200/50' : 'bg-base-100';
 		return (
-			<section id={sectionId} class:list={['reveal scroll-mt-20 py-16 sm:py-24', bgClass]}>
+			<section id={sectionId} class="reveal bg-base-200/50 scroll-mt-20 py-16 sm:py-24">
 				<div class="container mx-auto px-4 lg:px-8">
 					<div class="mb-8 text-center sm:mb-12">
 						<h2 class="group flex flex-col items-center justify-center gap-2 text-2xl font-bold text-balance sm:flex-row sm:gap-3 sm:text-3xl md:text-4xl">
@@ -54,34 +53,20 @@ const sectionIdMap: Record<string, string> = {
 						</h2>
 					</div>
 
-					<div class="mx-auto flex max-w-5xl flex-row flex-wrap items-stretch justify-center gap-6">
+					<div class="mx-auto flex max-w-4xl flex-row flex-wrap items-center justify-center gap-6">
 						{catPartners.map((partner) => (
 							<a
 								href={partner.link}
 								target="_blank"
 								rel="noopener noreferrer"
-								class:list={[
-									'card card-border bg-base-100/80 group card-interactive flex-col items-center justify-between gap-5 p-6',
-									cat.id === 'sostenibilita'
-										? 'border-success/35 max-w-md'
-										: 'border-primary/30 w-full sm:w-80',
-								]}
+								class="card card-border border-primary/30 bg-base-100/60 group card-interactive flex-col items-center justify-center gap-8 p-6"
 							>
-								<div class="flex min-h-24 w-full items-center justify-center">
-									<Image
-										class="max-h-28 w-auto max-w-full object-contain"
-										src={partner.logo}
-										alt={`${partner.shortName} Logo`}
-									/>
-								</div>
-								<div class="text-center">
-									<span class="text-base-content/75 block text-sm font-medium">{partner.name}</span>
-									{partner.description && cat.id === 'sostenibilita' && (
-										<p class="text-base-content/60 mt-2 text-xs leading-relaxed">
-											{partner.description}
-										</p>
-									)}
-								</div>
+								<Image
+									class="h-fit w-sm max-w-full"
+									src={partner.logo}
+									alt={`${partner.shortName} Logo`}
+								/>
+								<span class="text-base-content/40 text-center text-sm italic">{partner.name}</span>
 							</a>
 						))}
 					</div>

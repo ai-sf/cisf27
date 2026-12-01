@@ -56,7 +56,7 @@ const RegisterIcon = resolveIcon(nav.registerIcon);
 
 	<!-- Navigation -->
 	<div class="navbar-center flex">
-		<ul class="menu menu-horizontal gap-0.5 px-1">
+		<ul class="menu menu-horizontal">
 			{
 				pageLinks.map((link, i) => {
 					const Icon = link.icon;
@@ -65,11 +65,11 @@ const RegisterIcon = resolveIcon(nav.registerIcon);
 							<a
 								href={link.href}
 								class={[
-									'btn btn-sm 2xl:btn-md',
+									'btn',
 									isActive(link.href) ? 'btn-primary btn-soft' : 'btn-ghost',
-									i > 4
+									i > 5
 										? 'hidden 2xl:inline-flex'
-										: i > 2
+										: i > 3
 											? 'hidden xl:inline-flex'
 											: i > 1
 												? 'hidden lg:inline-flex'
@@ -88,10 +88,7 @@ const RegisterIcon = resolveIcon(nav.registerIcon);
 
 			<li>
 				<button
-					class:list={[
-						'btn btn-ghost btn-sm 2xl:btn-md',
-						pageLinks.length > 5 ? '2xl:hidden' : 'xl:hidden',
-					]}
+					class:list={['btn btn-ghost', pageLinks.length > 6 ? '2xl:hidden' : 'xl:hidden']}
 					popovertarget="desktop-nav-popover"
 					style="anchor-name:--desktop-nav-anchor"
 				>
@@ -145,14 +142,14 @@ const RegisterIcon = resolveIcon(nav.registerIcon);
 
 		<a
 			href={`${contactLink.href}?tipo=sponsor`}
-			class="btn btn-primary btn-sm xl:btn-md shadow-primary/20 hover:shadow-primary/40 card-interactive glow-hover shadow-lg"
+			class="btn btn-primary btn-sm sm:btn-md shadow-primary/20 hover:shadow-primary/40 card-interactive glow-hover shadow-lg"
 		>
 			{SponsorIcon && <SponsorIcon class="size-4" />}
 			{nav.sponsor}
 		</a>
 		<a
 			href={registerHref}
-			class="btn btn-primary btn-outline btn-sm xl:btn-md shadow-primary/20 hover:shadow-primary/40 card-interactive shadow-lg"
+			class="btn btn-primary btn-outline btn-sm sm:btn-md shadow-primary/20 hover:shadow-primary/40 card-interactive shadow-lg"
 		>
 			{RegisterIcon && <RegisterIcon class="size-4" />}
 			{nav.register}
@@ -174,17 +171,19 @@ const RegisterIcon = resolveIcon(nav.registerIcon);
 					<a
 						href={link.href}
 						class={[
-							'btn justify-start',
+							'btn',
 							isActive(link.href) ? 'btn-primary btn-soft' : 'btn-ghost',
-							i > 4
+							i > 5
 								? '2xl:hidden'
-								: i > 2
+								: i > 3
 									? 'xl:hidden'
 									: i > 1
 										? 'lg:hidden'
 										: i > 0
 											? 'md:hidden'
-											: 'hidden',
+											: i === 0
+												? 'hidden'
+												: '',
 						].join(' ')}
 					>
 						{Icon && <Icon class="size-4" />}

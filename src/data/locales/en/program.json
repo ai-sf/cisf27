@@ -1,6 +1,6 @@
 {
   "heroHeading": "The Programme",
-  "heroSubtitle": "5 days of scientific sessions, laboratory visits, public outreach lectures, and association life across Bologna and its province",
+  "heroSubtitle": "5 days of scientific sessions, visits to research centres, public outreach lectures, and association life across Bologna and its province",
   "scheduleNotice": "The programme is currently being finalised: exact timings and individual session slots may undergo minor adjustments based on speaker availability.",
   "jumpLabs": "Laboratory Visits",
   "jumpVenues": "Venues at a Glance",
@@ -106,8 +106,7 @@
           "description": "Participants split into thematic groups to visit laboratories and research hubs across Bologna and its province (see dedicated section below)."
         },
         "1": {
-          "title": "Transfer to San Giovanni in Persiceto",
-          "description": "Coordinated regional train ride from Bologna Centrale (~20 minutes + 10-minute walk) and dedicated shuttles from out-of-town facilities."
+          "title": "Transfer to San Giovanni in Persiceto"
         },
         "2": {
           "title": "Free Lunch in San Giovanni in Persiceto"
@@ -124,7 +123,7 @@
           "description": "Free afternoon science lecture open to the local community in San Giovanni in Persiceto."
         },
         "6": {
-          "title": "Evening Return by Train to Bologna & Free Night"
+          "title": "Return to Bologna & Free Evening"
         }
       }
     },
@@ -134,7 +133,7 @@
       "sections": {
         "0": {
           "title": "Parallel Sessions & Student Talks",
-          "description": "Selected CISF27 attendees present their Bachelor's, Master's, or PhD thesis and research projects across the CNR Research Area halls."
+          "description": "Selected CISF27 participants present their thesis work, research, or scientific and outreach projects to their peers at the CNR: an opportunity both to discover the latest frontiers explored by young physicists and to gain insight into how Bachelor's, Master's, and PhD research work in physics is structured."
         },
         "1": {
           "title": "Breakfast Workshop",
@@ -145,7 +144,7 @@
         },
         "3": {
           "title": "AGM — AISF Annual General Meeting",
-          "description": "The flagship annual assembly of AISF to shape future initiatives and elect the new national Executive Committee."
+          "description": "The flagship annual assembly of AISF to discuss the future of the Association and elect its new Executive Committee."
         },
         "4": {
           "title": "Free Dinner"
@@ -198,7 +197,7 @@
         },
         "3": {
           "title": "Closing Ceremony",
-          "description": "Final wrap-up looking back on five days in Bologna, institutional remarks, and acknowledgements to speakers, partners, patrons, and attendees."
+          "description": "Final wrap-up looking back on the moments that will have made CISF27 unforgettable, and a special occasion to thank everyone who contributed to bringing the event to life."
         }
       }
     }

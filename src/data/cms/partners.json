@@ -81,7 +81,8 @@
       "link": "https://museocieloeterra.org"
     },
     {
-      "name": "AgenTer",
+      "name": "AgenTer - Agenzia Territoriale per la Sostenibilità Alimentare, Agro-Ambientale ed Energetica",
+      "shortName": "AgenTer",
       "category": "patrocinio",
       "image": "../assets/images/partners/logo-agenter-nuovovettoriale.svg",
       "link": "https://www.agenter.it"
@@ -98,6 +99,13 @@
       "category": "contributo",
       "image": "../assets/images/partners/enea-contributo-logo.png",
       "link": "https://www.enea.it/it/"
+    },
+    {
+      "name": "#Plastic-freER - Regione Emilia-Romagna",
+      "shortName": "#Plastic-freER",
+      "category": "sostenibilita",
+      "image": "../assets/images/partners/plasticfreeemiliaromagna.png",
+      "link": "https://ambiente.regione.emilia-romagna.it/it/rifiuti/rifiuti/economia-circolare/strategia-plasticfreer-1"
     }
   ]
 }

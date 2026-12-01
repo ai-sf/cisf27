@@ -46,6 +46,24 @@ content:
     path: src/data/cms/home.json
     format: json
     fields:
+      - name: jumpInfo
+        type: string
+        label: Link Rapido Info Rapide
+      - name: jumpAbout
+        type: string
+        label: Link Rapido Cos'è la CISF
+      - name: jumpProgram
+        type: string
+        label: Link Rapido Programma
+      - name: jumpRegister
+        type: string
+        label: Link Rapido Iscrizione
+      - name: jumpSustainability
+        type: string
+        label: Link Rapido Sostenibilità
+      - name: jumpPatronage
+        type: string
+        label: Link Rapido Patrocini
       - name: aboutBadge
         type: string
         label: Badge About
@@ -1422,6 +1440,9 @@ content:
       - name: jumpPatronage
         type: string
         label: Link Rapido Patrocini
+      - name: jumpContribution
+        type: string
+        label: Link Rapido Contributi
       - name: jumpSustainability
         type: string
         label: Link Rapido Sostenibilità
