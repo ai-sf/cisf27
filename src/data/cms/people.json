@@ -52,6 +52,7 @@
   {
     "name": "Maria Rosaria Sivo",
     "role": "responsabile-sponsor",
+    "image": "../assets/images/committee/img-7447.png",
     "email": "mariarosaria.sivo@ai-sf.it",
     "phone": "+39 3930602223",
     "isCommittee": true,
@@ -69,6 +70,7 @@
   {
     "name": "Marta Grenno",
     "role": "responsabile-programma",
+    "image": "../assets/images/committee/2af7bc97-b209-4f24-b40b-681464373992.jpeg",
     "email": "marta.grenno@ai-sf.it",
     "isCommittee": true,
     "isContact": false
