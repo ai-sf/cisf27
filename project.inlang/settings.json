@@ -36,6 +36,7 @@
       "partner-categories/sponsor_tecnico": "./src/data/locales/{locale}/partner-categories/sponsor_tecnico.json",
       "partners": "./src/data/locales/{locale}/partners.json",
       "people-roles/collaboratore-fra": "./src/data/locales/{locale}/people-roles/collaboratore-fra.json",
+      "people-roles/collaboratore-operativo": "./src/data/locales/{locale}/people-roles/collaboratore-operativo.json",
       "people-roles/collaboratore-organizzativo": "./src/data/locales/{locale}/people-roles/collaboratore-organizzativo.json",
       "people-roles/contatto-principale": "./src/data/locales/{locale}/people-roles/contatto-principale.json",
       "people-roles/coordinatore": "./src/data/locales/{locale}/people-roles/coordinatore.json",
