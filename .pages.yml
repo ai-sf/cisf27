@@ -435,6 +435,7 @@ content:
       - name: id
         type: string
         label: ID
+        description: Identificativo tecnico — non tradurre (lasciare identico all'italiano)
       - name: label
         type: string
         label: Etichetta
@@ -490,6 +491,7 @@ content:
           - name: id
             type: string
             label: ID
+            description: Identificativo tecnico — non tradurre (lasciare identico all'italiano)
           - name: number
             type: string
             label: Numero
@@ -504,6 +506,7 @@ content:
           - name: id
             type: string
             label: ID
+            description: Identificativo tecnico — non tradurre (lasciare identico all'italiano)
           - name: number
             type: string
             label: Numero
@@ -526,6 +529,7 @@ content:
           - name: id
             type: string
             label: ID
+            description: Identificativo tecnico — non tradurre (lasciare identico all'italiano)
           - name: number
             type: string
             label: Numero
@@ -590,6 +594,7 @@ content:
           - name: id
             type: string
             label: ID
+            description: Identificativo tecnico — non tradurre (lasciare identico all'italiano)
           - name: name
             type: string
             label: Nome Percorso
@@ -629,6 +634,7 @@ content:
           - name: id
             type: string
             label: ID
+            description: Identificativo tecnico — non tradurre (lasciare identico all'italiano)
           - name: when
             type: string
             label: Quando
@@ -656,6 +662,7 @@ content:
           - name: id
             type: string
             label: ID
+            description: Identificativo tecnico — non tradurre (lasciare identico all'italiano)
           - name: day
             type: string
             label: Giorno
@@ -813,6 +820,7 @@ content:
       - name: id
         type: string
         label: ID
+        description: Identificativo tecnico — non tradurre (lasciare identico all'italiano)
       - name: label
         type: string
         label: Nome
@@ -924,6 +932,7 @@ content:
       - name: id
         type: string
         label: ID
+        description: Identificativo tecnico — non tradurre (lasciare identico all'italiano)
       - name: label
         type: string
         label: Etichetta
@@ -961,6 +970,7 @@ content:
       - name: id
         type: string
         label: ID
+        description: Identificativo tecnico — non tradurre (lasciare identico all'italiano)
       - name: label
         type: string
         label: Etichetta
@@ -1031,6 +1041,7 @@ content:
           - name: id
             type: string
             label: ID
+            description: Identificativo tecnico — non tradurre (lasciare identico all'italiano)
           - name: when
             type: string
             label: Quando
@@ -1586,6 +1597,7 @@ content:
           - name: id
             type: string
             label: ID
+            description: Identificativo tecnico — non tradurre (lasciare identico all'italiano)
           - name: name
             type: string
             label: Nome Fascia
@@ -1932,6 +1944,7 @@ content:
               - name: id
                 type: string
                 label: ID
+                description: Identificativo tecnico — non tradurre (lasciare identico all'italiano)
               - name: statValue
                 type: string
                 label: Valore
@@ -2253,6 +2266,7 @@ content:
               - name: id
                 type: string
                 label: ID
+                description: Identificativo tecnico — non tradurre (lasciare identico all'italiano)
               - name: icon
                 type: reference
                 label: Icona

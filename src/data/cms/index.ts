@@ -70,22 +70,31 @@ export function deepMerge<T>(base: T, override: unknown): T {
 		if (!hasObjectItems) {
 			return override as unknown as T;
 		}
+		const baseIds = new Set<string>();
+		for (const item of base) {
+			if (item && typeof item === 'object' && !Array.isArray(item)) {
+				const id = (item as Record<string, unknown>).id;
+				if (typeof id === 'string' && id) baseIds.add(id);
+			}
+		}
 		const overrideById = new Map<string, { item: Record<string, unknown>; index: number }>();
+		const matchedOverrideIndices = new Set<number>();
 		override.forEach((item, idx) => {
 			if (item && typeof item === 'object' && !Array.isArray(item)) {
 				const id = (item as Record<string, unknown>).id;
-				if (typeof id === 'string' && id) {
+				if (typeof id === 'string' && id && !overrideById.has(id)) {
 					overrideById.set(id, { item: item as Record<string, unknown>, index: idx });
+					if (baseIds.has(id)) {
+						matchedOverrideIndices.add(idx);
+					}
 				}
 			}
 		});
-		const matchedOverrideIndices = new Set<number>();
 		const merged = base.map((baseItem, idx) => {
 			if (baseItem && typeof baseItem === 'object' && !Array.isArray(baseItem)) {
 				const baseId = (baseItem as Record<string, unknown>).id;
 				const byId = typeof baseId === 'string' && baseId ? overrideById.get(baseId) : undefined;
 				if (byId) {
-					matchedOverrideIndices.add(byId.index);
 					return deepMerge(baseItem, byId.item);
 				}
 			}
@@ -93,6 +102,7 @@ export function deepMerge<T>(base: T, override: unknown): T {
 			if (overAtIdx === undefined || matchedOverrideIndices.has(idx)) {
 				return baseItem;
 			}
+			matchedOverrideIndices.add(idx);
 			if (
 				baseItem &&
 				typeof baseItem === 'object' &&
@@ -101,21 +111,8 @@ export function deepMerge<T>(base: T, override: unknown): T {
 				typeof overAtIdx === 'object' &&
 				!Array.isArray(overAtIdx)
 			) {
-				const baseId = (baseItem as Record<string, unknown>).id;
-				const overId = (overAtIdx as Record<string, unknown>).id;
-				if (
-					typeof baseId === 'string' &&
-					baseId &&
-					typeof overId === 'string' &&
-					overId &&
-					baseId !== overId
-				) {
-					return baseItem;
-				}
-				matchedOverrideIndices.add(idx);
 				return deepMerge(baseItem, overAtIdx);
 			}
-			matchedOverrideIndices.add(idx);
 			return overAtIdx;
 		});
 		const extras = override.filter((_, idx) => !matchedOverrideIndices.has(idx));
@@ -124,6 +121,7 @@ export function deepMerge<T>(base: T, override: unknown): T {
 	const result = { ...base } as Record<string, unknown>;
 	for (const [key, val] of Object.entries(override as Record<string, unknown>)) {
 		if (val === undefined || val === null) continue;
+		if (key === 'id' && typeof result.id === 'string' && result.id !== '') continue;
 		if (val === '' && TECHNICAL_FALLBACK_KEYS.has(key)) continue;
 		if (typeof result[key] === 'object' && result[key] !== null) {
 			if (typeof val === 'object' && Array.isArray(val) === Array.isArray(result[key])) {
