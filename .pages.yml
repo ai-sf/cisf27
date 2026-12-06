@@ -94,12 +94,12 @@ content:
       - name: deadlineUrgentBadge
         type: string
         label: Badge Urgente (Ultimi 5 Giorni)
-      - name: deadlineDateLabel
+      - name: deadlineDate
         type: string
-        label: Data e Ora Chiusura (In Evidenza)
-      - name: deadlineSubLabel
+        label: Data Chiusura Iscrizioni (es. 22/12/2026)
+      - name: deadlineTime
         type: string
-        label: Sottotitolo Data e Ora Chiusura
+        label: Ora Chiusura Iscrizioni (es. 23:59:59)
       - name: deadlineClosedBadge
         type: string
         label: Badge Iscrizioni Chiuse
