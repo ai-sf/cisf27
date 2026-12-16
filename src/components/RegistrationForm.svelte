@@ -25,6 +25,7 @@
 		AUTO_ADMISSION_ROLES,
 		COMITATI_LOCALI_OPTIONS,
 		GASO_LABELS,
+		GASO_SHORT_LABELS,
 		LIVELLI_STUDIO_OPTIONS,
 		POSTURE_SLIDER_CONFIG,
 		REGISTRATION_STEPS,
@@ -68,6 +69,105 @@
 	} from '../utils/turnstile';
 
 	const defaultBase = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+	const PILLARS: Array<{
+		key: PillarKey;
+		num: string;
+		title: string;
+		desc: string;
+		rangeClass: string;
+		activeBtnClass: string;
+		tagClass: string;
+		badgeClass: string;
+	}> = [
+		{
+			key: 'storia',
+			num: 'Pilastro 1',
+			title: 'Storia, Impatto & Responsabilità Comunitaria',
+			desc: 'Dalle figure storiche bolognesi (Laura Bassi, Guglielmo Marconi, ecc.) al ruolo etico e sociale del fisico nella comunità.',
+			rangeClass: 'range-primary',
+			activeBtnClass: 'btn-primary shadow-xs',
+			tagClass: 'text-primary',
+			badgeClass: 'badge-primary badge-soft',
+		},
+		{
+			key: 'energia',
+			num: 'Pilastro 2',
+			title: 'Energia, Clima & Sostenibilità',
+			desc: 'Transizione energetica, fusione nucleare, rinnovabili, atmosfera e il contributo scientifico verso un futuro sostenibile.',
+			rangeClass: 'range-warning [--range-thumb:var(--color-base-100)]',
+			activeBtnClass: 'btn-warning shadow-xs',
+			tagClass: 'text-warning',
+			badgeClass: 'badge-warning badge-soft',
+		},
+		{
+			key: 'lavoro',
+			num: 'Pilastro 3',
+			title: 'Lavoro, Carriera & Opportunità Future',
+			desc: 'Tavole rotonde con aziende, figure di spicco nel mondo industriale, programmazione, data science, brevetti e spin-off.',
+			rangeClass: 'range-success',
+			activeBtnClass: 'btn-success text-white shadow-xs',
+			tagClass: 'text-success',
+			badgeClass: 'badge-success badge-soft',
+		},
+		{
+			key: 'ricerca',
+			num: 'Pilastro 4',
+			title: 'Ricerca di Frontiera & Centri del Territorio',
+			desc: 'Fisica fondamentale, HPC scientifico, ottica quantistica e cooperazione con i grandi poli scientifici felsinei.',
+			rangeClass: 'range-info',
+			activeBtnClass: 'btn-info text-white shadow-xs',
+			tagClass: 'text-info',
+			badgeClass: 'badge-info badge-soft',
+		},
+	];
+
+	const SCALE_OPTIONS = [
+		{
+			idx: 0,
+			math: '10^{-18}\\text{ m}',
+			title: 'Scala Subnucleare & Quark',
+			desc: 'Quark, nucleo & interazioni fondamentali',
+		},
+		{
+			idx: 1,
+			math: '10^{-9}\\text{ m}',
+			title: 'Scala Atomica & Nanomateriali',
+			desc: 'Atomi, reticoli & nanostrutture',
+		},
+		{
+			idx: 2,
+			math: '10^{-6}\\text{ m}',
+			title: 'Scala Cellulare & Biofisica',
+			desc: 'Cellule, membrane & sistemi viventi',
+		},
+		{
+			idx: 3,
+			math: '10^{0}\\text{ m}',
+			title: 'Scala Macro & Lab Sperimentale',
+			desc: 'Banco ottico, criogenia & laboratorio',
+		},
+		{
+			idx: 4,
+			math: '10^{7}\\text{ m}',
+			title: 'Scala Planetaria, Clima & Oceani',
+			desc: 'Terra, atmosfera, mari & clima',
+		},
+		{
+			idx: 5,
+			math: '10^{26}\\text{ m}',
+			title: 'Scala Cosmologica & Spazio Profondo',
+			desc: 'Galassie, buchi neri & cosmo',
+		},
+	];
+
+	const POSTURE_OPTIONS = [
+		{ idx: 0, title: '📐 Puro Formalismo', desc: '100% Carta, Penna & Teoremi' },
+		{ idx: 1, title: '📊 Teorico-Fenomenologico', desc: 'Modelli & Leggi di Scala' },
+		{ idx: 2, title: '💻 Ibrido Computazionale', desc: 'Simulazioni, HPC, AI & Complessità' },
+		{ idx: 3, title: '🔭 Sperimentale Osservativo', desc: 'Misure, Campioni & Osservazioni' },
+		{ idx: 4, title: '🔧 Hardware & Lab Puro', desc: '100% Cacciavite, Sensori & Rivelatori' },
+	];
 
 	let {
 		criteriPdfUrl = `${defaultBase}/docs/Criteri_di_selezione_CISF27.pdf`,
@@ -170,7 +270,6 @@
 	let currentStep = $state(0);
 	let showCriteriModal = $state(false);
 	let showMotivazioneEquivalenceModal = $state(false);
-	let motivazioneEquivalenceAutoShown = $state(false);
 	let motivazioneEquivalenceDialogEl = $state<HTMLDialogElement | null>(null);
 	let draftRestored = $state(false);
 
@@ -888,16 +987,6 @@
 		} catch {
 			// Ignore quota / private browsing errors
 		}
-	});
-
-	// Auto-open the motivation format equivalence notice once per session when entering Step 1
-	$effect(() => {
-		if (!showWizard || currentStep !== 1 || motivazioneEquivalenceAutoShown) return;
-		const timer = window.setTimeout(() => {
-			motivazioneEquivalenceAutoShown = true;
-			openMotivazioneEquivalenceModal();
-		}, 150);
-		return () => window.clearTimeout(timer);
 	});
 
 	// Initialize SortableJS on the 14 thematic areas whenever Step 3 is mounted
@@ -4116,7 +4205,7 @@
 					<span>🏛️</span> I 4 Pilastri Ufficiali di CISF27
 				</h3>
 
-				{#each [{ key: 'storia' as PillarKey, num: 'Pilastro 1', title: 'Storia, Impatto & Responsabilità Comunitaria', desc: 'Dalle figure storiche bolognesi (Laura Bassi, Guglielmo Marconi, ecc.) al ruolo etico e sociale del fisico nella comunità.', activeBtnClass: 'btn-primary shadow-xs', tagClass: 'text-primary', badgeClass: 'badge-primary badge-soft' }, { key: 'energia' as PillarKey, num: 'Pilastro 2', title: 'Energia, Clima & Sostenibilità', desc: 'Transizione energetica, fusione nucleare, rinnovabili, atmosfera e il contributo scientifico verso un futuro sostenibile.', activeBtnClass: 'btn-warning shadow-xs', tagClass: 'text-warning', badgeClass: 'badge-warning badge-soft' }, { key: 'lavoro' as PillarKey, num: 'Pilastro 3', title: 'Lavoro, Carriera & Opportunità Future', desc: 'Tavole rotonde con aziende, figure di spicco nel mondo industriale, programmazione, data science, brevetti e spin-off.', activeBtnClass: 'btn-success text-white shadow-xs', tagClass: 'text-success', badgeClass: 'badge-success badge-soft' }, { key: 'ricerca' as PillarKey, num: 'Pilastro 4', title: 'Ricerca di Frontiera & Centri del Territorio', desc: 'Fisica fondamentale, HPC scientifico, ottica quantistica e cooperazione con i grandi poli scientifici felsinei.', activeBtnClass: 'btn-info text-white shadow-xs', tagClass: 'text-info', badgeClass: 'badge-info badge-soft' }] as pillar (pillar.key)}
+				{#each PILLARS as pillar (pillar.key)}
 					<div class="mb-5 rounded-xl border border-gray-200 bg-white p-4 shadow-2xs">
 						<div class="mb-3 flex flex-wrap items-start justify-between gap-2">
 							<div class="min-w-0 flex-1">
@@ -4133,16 +4222,40 @@
 							</span>
 						</div>
 
+						<!-- Desktop (sm+): millimetric slider-to-label alignment, 5 steps => px-[10%] + grid-cols-5 -->
+						<div class="hidden w-full sm:block">
+							<div class="px-[10%]">
+								<input
+									type="range"
+									aria-label={pillar.title}
+									min="0"
+									max="4"
+									step="1"
+									bind:value={pillars[pillar.key]}
+									oninput={onQuizInteraction}
+									class="range range-sm w-full {pillar.rangeClass}"
+								/>
+							</div>
+							<div
+								class="mt-1 grid grid-cols-5 text-center text-xs leading-tight font-bold text-gray-500"
+							>
+								{#each GASO_SHORT_LABELS as lbl, i (i)}
+									<span class={pillars[pillar.key] === i ? 'text-gray-900' : ''}>{lbl}</span>
+								{/each}
+							</div>
+						</div>
+
+						<!-- Mobile (<sm): tappable buttons, easier than a slider on touch screens -->
 						<div
 							role="radiogroup"
 							aria-label={pillar.title}
-							class="grid grid-cols-2 gap-2 sm:grid-cols-5"
+							class="grid grid-cols-2 gap-2 sm:hidden"
 						>
 							{#each GASO_LABELS as lbl, i (i)}
 								<label
 									class="btn btn-sm h-auto min-h-10 rounded-xl px-2.5 py-2 text-center text-xs leading-tight font-bold transition {i ===
 									4
-										? 'col-span-2 sm:col-span-1'
+										? 'col-span-2'
 										: ''} {pillars[pillar.key] === i
 										? pillar.activeBtnClass
 										: 'border-gray-200 bg-gray-50/80 text-gray-700 hover:border-gray-300 hover:bg-gray-100'}"
@@ -4598,7 +4711,7 @@
 						{/if}
 					</div>
 
-					<!-- Q4 (Scala Cosmica — DaisyUI selectable cards, 6 stops 0..5) -->
+					<!-- Q4 (Scala Cosmica — slider da sm in su, card selezionabili su mobile, 6 stop 0..5) -->
 					<div
 						data-field-id="quiz_q4"
 						class="mb-5 rounded-xl border bg-linear-to-r from-amber-50/60 via-white to-red-50/40 p-4 shadow-2xs {errors.quiz_q4
@@ -4624,8 +4737,73 @@
 							4. Scegli l'ordine di grandezza spaziale che ti fa battere più forte il cuore quando
 							studi un sistema fisico:
 						</div>
-						<div class="grid grid-cols-1 gap-2.5 text-sm sm:grid-cols-2 lg:grid-cols-3">
-							{#each [{ idx: 0, math: '10^{-18}\\text{ m}', title: 'Scala Subnucleare & Quark', desc: 'Quark, nucleo & interazioni fondamentali' }, { idx: 1, math: '10^{-9}\\text{ m}', title: 'Scala Atomica & Nanomateriali', desc: 'Atomi, reticoli & nanostrutture' }, { idx: 2, math: '10^{-6}\\text{ m}', title: 'Scala Cellulare & Biofisica', desc: 'Cellule, membrane & sistemi viventi' }, { idx: 3, math: '10^{0}\\text{ m}', title: 'Scala Macro & Lab Sperimentale', desc: 'Banco ottico, criogenia & laboratorio' }, { idx: 4, math: '10^{7}\\text{ m}', title: 'Scala Planetaria, Clima & Oceani', desc: 'Terra, atmosfera, mari & clima' }, { idx: 5, math: '10^{26}\\text{ m}', title: 'Scala Cosmologica & Spazio Profondo', desc: 'Galassie, buchi neri & cosmo' }] as opt (opt.idx)}
+						<!-- Desktop (sm+): 6 steps => px-[8.333%] + grid-cols-6 -->
+						<div class="hidden sm:block">
+							<div class="w-full">
+								<div class="px-[8.333%]">
+									<input
+										type="range"
+										aria-label="Slider Cosmico delle Scale Spaziali"
+										min="0"
+										max="5"
+										step="1"
+										bind:value={quizScaleVal}
+										onpointerdown={() => {
+											quizScaleTouched = true;
+											clearFieldError('quiz_q4');
+											onQuizInteraction();
+										}}
+										oninput={() => {
+											quizScaleTouched = true;
+											clearFieldError('quiz_q4');
+											onQuizInteraction();
+										}}
+										onchange={() => {
+											quizScaleTouched = true;
+											clearFieldError('quiz_q4');
+											onQuizInteraction();
+										}}
+										class="range range-primary range-sm my-2 w-full [--range-fill:0]"
+									/>
+								</div>
+								<div class="mt-1 grid grid-cols-6 text-center text-xs font-bold text-gray-600">
+									<div class="px-0.5">
+										<MathFormula expr={'10^{-18}\\text{ m}'} />
+										<span class="block text-[10px] font-normal">Quark &amp; Nucleo</span>
+									</div>
+									<div class="px-0.5">
+										<MathFormula expr={'10^{-9}\\text{ m}'} />
+										<span class="block text-[10px] font-normal">Atomi &amp; Nano</span>
+									</div>
+									<div class="px-0.5">
+										<MathFormula expr={'10^{-6}\\text{ m}'} />
+										<span class="block text-[10px] font-normal">Cellule &amp; Bio</span>
+									</div>
+									<div class="px-0.5">
+										<MathFormula expr={'10^{0}\\text{ m}'} />
+										<span class="block text-[10px] font-normal">Banco Ottico &amp; Lab</span>
+									</div>
+									<div class="px-0.5">
+										<MathFormula expr={'10^{7}\\text{ m}'} />
+										<span class="block text-[10px] font-normal">Pianeta, Mare &amp; Clima</span>
+									</div>
+									<div class="px-0.5">
+										<MathFormula expr={'10^{26}\\text{ m}'} />
+										<span class="block text-[10px] font-normal">Cosmo &amp; Galassie</span>
+									</div>
+								</div>
+							</div>
+							{#if !quizScaleTouched}
+								<p class="mt-2 text-xs font-medium text-amber-800">
+									👆 Tocca o trascina lo slider per confermare la tua scelta (anche se resti sulla
+									posizione attuale).
+								</p>
+							{/if}
+						</div>
+
+						<!-- Mobile (<sm): selectable cards instead of the slider -->
+						<div class="grid grid-cols-1 gap-2.5 text-sm sm:hidden">
+							{#each SCALE_OPTIONS as opt (opt.idx)}
 								<label
 									class="flex min-h-15 cursor-pointer items-start gap-2.5 rounded-xl border p-3 transition hover:border-primary {quizScaleTouched &&
 									quizScaleVal === opt.idx
@@ -5292,7 +5470,7 @@
 						{/if}
 					</div>
 
-					<!-- Q10 (Bussola Mentale — DaisyUI selectable cards, 5 stops 0..4) -->
+					<!-- Q10 (Bussola Mentale — slider da sm in su, card selezionabili su mobile, 5 stop 0..4) -->
 					<div
 						data-field-id="quiz_q10"
 						class="mb-5 rounded-xl border bg-linear-to-r from-amber-50/60 via-white to-red-50/40 p-4 shadow-2xs {errors.quiz_q10
@@ -5318,8 +5496,56 @@
 							10. Dove si colloca il tuo baricentro naturale tra astrazione formale pura,
 							simulazione computazionale e smanettamento sperimentale?
 						</div>
-						<div class="grid grid-cols-1 gap-2.5 text-sm sm:grid-cols-2 lg:grid-cols-3">
-							{#each [{ idx: 0, title: '📐 Puro Formalismo', desc: '100% Carta, Penna & Teoremi' }, { idx: 1, title: '📊 Teorico-Fenomenologico', desc: 'Modelli & Leggi di Scala' }, { idx: 2, title: '💻 Ibrido Computazionale', desc: 'Simulazioni, HPC, AI & Complessità' }, { idx: 3, title: '🔭 Sperimentale Osservativo', desc: 'Misure, Campioni & Osservazioni' }, { idx: 4, title: '🔧 Hardware & Lab Puro', desc: '100% Cacciavite, Sensori & Rivelatori' }] as opt (opt.idx)}
+						<!-- Desktop (sm+): 5 steps => px-[10%] + grid-cols-5 -->
+						<div class="hidden sm:block">
+							<div class="w-full">
+								<div class="px-[10%]">
+									<input
+										type="range"
+										aria-label="Bussola di Postura Scientifica"
+										min="0"
+										max="4"
+										step="1"
+										bind:value={quizPostureVal}
+										onpointerdown={() => {
+											quizPostureTouched = true;
+											clearFieldError('quiz_q10');
+											onQuizInteraction();
+										}}
+										oninput={() => {
+											quizPostureTouched = true;
+											clearFieldError('quiz_q10');
+											onQuizInteraction();
+										}}
+										onchange={() => {
+											quizPostureTouched = true;
+											clearFieldError('quiz_q10');
+											onQuizInteraction();
+										}}
+										class="range range-primary range-sm my-2 w-full [--range-fill:0]"
+									/>
+								</div>
+								<div
+									class="mt-1 grid grid-cols-5 text-center text-xs leading-tight font-bold text-gray-600"
+								>
+									<span class="px-0.5">100% Carta, Penna<br />&amp; Teoremi</span>
+									<span class="px-0.5">Teoria Fenomenologica<br />&amp; Modelli</span>
+									<span class="px-0.5">Simulazioni, HPC,<br />AI &amp; Complessità</span>
+									<span class="px-0.5">Misura, Campioni<br />&amp; Osservazioni</span>
+									<span class="px-0.5">100% Cacciavite,<br />Sensori &amp; Hardware</span>
+								</div>
+							</div>
+							{#if !quizPostureTouched}
+								<p class="mt-2 text-xs font-medium text-amber-800">
+									👆 Tocca o trascina lo slider per confermare la tua scelta (anche se resti sulla
+									posizione attuale).
+								</p>
+							{/if}
+						</div>
+
+						<!-- Mobile (<sm): selectable cards instead of the slider -->
+						<div class="grid grid-cols-1 gap-2.5 text-sm sm:hidden">
+							{#each POSTURE_OPTIONS as opt (opt.idx)}
 								<label
 									class="flex min-h-15 cursor-pointer items-start gap-2.5 rounded-xl border p-3 transition hover:border-primary {quizPostureTouched &&
 									quizPostureVal === opt.idx
