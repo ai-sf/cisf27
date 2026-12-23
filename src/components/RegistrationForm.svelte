@@ -1580,42 +1580,170 @@
 	data-cisf-hydrated={hydrated ? 'true' : 'false'}
 >
 	<!-- HERO BANNER -->
-	<section class="mx-auto max-w-4xl px-4 pt-8 pb-3 text-center">
-		<div
-			class="badge badge-primary badge-soft border-primary/25 text-secondary mb-3 gap-2 rounded-full px-3.5 py-1 text-sm font-bold tracking-wider uppercase"
-		>
-			<svg class="h-3.5 w-3.5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-				<path
-					stroke-linecap="round"
-					stroke-linejoin="round"
-					stroke-width="2"
-					d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
-				/>
-			</svg>
-			{conferenceLocation} • {conferenceDates}
+	<section class="relative mx-auto max-w-4xl px-4 pt-8 pb-3 text-center">
+		<!-- Subtle festive snowfall confined strictly to the hero banner -->
+		<div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+			<span
+				class="cisf-form-flake"
+				style="left: 6%; font-size: 0.75rem; animation-duration: 11s; animation-delay: -2s; --cisf-form-drift: 10px;"
+			>
+				❄
+			</span>
+			<span
+				class="cisf-form-flake"
+				style="left: 17%; font-size: 0.58rem; animation-duration: 13.5s; animation-delay: -7s; --cisf-form-drift: -8px;"
+			>
+				✻
+			</span>
+			<span
+				class="cisf-form-flake"
+				style="left: 29%; font-size: 0.5rem; animation-duration: 14.5s; animation-delay: -4s; --cisf-form-drift: 12px;"
+			>
+				•
+			</span>
+			<span
+				class="cisf-form-flake"
+				style="left: 44%; font-size: 0.7rem; animation-duration: 12.2s; animation-delay: -9s; --cisf-form-drift: -10px;"
+			>
+				❄
+			</span>
+			<span
+				class="cisf-form-flake"
+				style="left: 61%; font-size: 0.54rem; animation-duration: 13s; animation-delay: -1.5s; --cisf-form-drift: 9px;"
+			>
+				✻
+			</span>
+			<span
+				class="cisf-form-flake"
+				style="left: 74%; font-size: 0.68rem; animation-duration: 10.8s; animation-delay: -6s; --cisf-form-drift: -11px;"
+			>
+				❄
+			</span>
+			<span
+				class="cisf-form-flake"
+				style="left: 86%; font-size: 0.52rem; animation-duration: 14s; animation-delay: -3.2s; --cisf-form-drift: 7px;"
+			>
+				•
+			</span>
+			<span
+				class="cisf-form-flake"
+				style="left: 94%; font-size: 0.62rem; animation-duration: 12.6s; animation-delay: -8.1s; --cisf-form-drift: -9px;"
+			>
+				✻
+			</span>
 		</div>
 
-		<h1 class="text-3xl font-extrabold tracking-tight text-secondary sm:text-5xl">
-			Candidatura <span
-				class="bg-linear-to-r from-primary via-accent to-warning bg-clip-text text-transparent"
-				>{conferenceTitle}</span
+		<div class="relative z-10">
+			<div
+				class="badge badge-primary badge-soft border-primary/25 text-secondary mb-3 gap-2 rounded-full px-3.5 py-1 text-sm font-bold tracking-wider uppercase"
 			>
-		</h1>
-		<p class="mx-auto mt-2 max-w-2xl text-base font-medium text-gray-600 sm:text-lg">
-			Conferenza Italiana Studenti di Fisica — <span class="font-bold text-gray-800">AISF</span>
-		</p>
+				<svg class="text-primary h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+					<path
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						stroke-width="2"
+						d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+					/>
+				</svg>
+				{conferenceLocation} • {conferenceDates}
+			</div>
 
-		<!-- Avviso Lingua Ufficiale -->
-		<div
-			class="mt-3 inline-flex max-w-full flex-wrap items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white/90 px-4 py-2 text-sm text-gray-700 shadow-2xs"
-		>
-			<span class="font-bold text-primary">🇮🇹 Lingua ufficiale: Italiano</span>
-			<span class="hidden text-gray-300 sm:inline">|</span>
-			<span>
-				La Conferenza sarà interamente tenuta in lingua italiana senza traduzioni:
-				<strong>è richiesta un'ottima padronanza</strong> almeno passiva
-				<strong>dell'italiano</strong> per partecipare.
-			</span>
+			<h1 class="text-secondary text-3xl font-extrabold tracking-tight sm:text-5xl">
+				Candidatura <span class="relative inline-block"
+					><span
+						class="from-primary via-accent to-warning bg-linear-to-r bg-clip-text text-transparent"
+						>{conferenceTitle}</span
+					><svg
+						viewBox="0 0 48 40"
+						class="pointer-events-none absolute -top-3.5 -right-3 w-7 rotate-18 drop-shadow-xs sm:-top-5 sm:-right-4 sm:w-9"
+						aria-hidden="true"
+					>
+						<defs>
+							<linearGradient id="cisf-form-hat-red" x1="0%" y1="0%" x2="100%" y2="100%">
+								<stop offset="0%" stop-color="var(--color-primary)" />
+								<stop offset="100%" stop-color="var(--color-secondary)" />
+							</linearGradient>
+						</defs>
+						<path d="M9 26 C11 10, 26 5, 36 14 L41 21 L34 25 Z" fill="url(#cisf-form-hat-red)" />
+						<circle
+							cx="42"
+							cy="22"
+							r="4.2"
+							fill="#ffffff"
+							stroke="var(--color-base-300)"
+							stroke-width="0.9"
+						/>
+						<rect
+							x="6"
+							y="24"
+							width="30"
+							height="7"
+							rx="3.5"
+							fill="#ffffff"
+							stroke="var(--color-base-300)"
+							stroke-width="0.9"
+						/>
+					</svg></span
+				>
+			</h1>
+			<p class="mx-auto mt-2 max-w-2xl text-base font-medium text-gray-600 sm:text-lg">
+				Conferenza Italiana Studenti di Fisica — <span class="font-bold text-gray-800">AISF</span>
+			</p>
+
+			<!-- Avviso Lingua Ufficiale -->
+			<div
+				class="mt-3 inline-flex max-w-full flex-wrap items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white/90 px-4 py-2 text-sm text-gray-700 shadow-2xs"
+			>
+				<span class="text-primary font-bold">🇮🇹 Lingua ufficiale: Italiano</span>
+				<span class="hidden text-gray-300 sm:inline">|</span>
+				<span>
+					La Conferenza sarà interamente tenuta in lingua italiana senza traduzioni:
+					<strong>è richiesta un'ottima padronanza</strong> almeno passiva
+					<strong>dell'italiano</strong> per partecipare.
+				</span>
+			</div>
+
+			{#if gateState === 'open' || gateState === 'before_open'}
+				<div
+					class="border-primary/25 from-primary/5 via-base-100 to-warning/10 text-base-content/85 mx-auto mt-3 inline-flex max-w-2xl flex-wrap items-center justify-center gap-2 rounded-xl border bg-linear-to-r px-4 py-2 text-xs font-semibold shadow-2xs sm:text-sm"
+				>
+					<svg
+						viewBox="0 0 24 24"
+						class="text-primary size-4 shrink-0"
+						fill="none"
+						aria-hidden="true"
+					>
+						<rect
+							x="4"
+							y="10"
+							width="16"
+							height="10"
+							rx="2"
+							fill="var(--color-primary)"
+							fill-opacity="0.16"
+							stroke="var(--color-primary)"
+							stroke-width="1.6"
+						/>
+						<path d="M12 10 V20 M4 14 H20" stroke="var(--color-warning)" stroke-width="1.8" />
+						<path
+							d="M12 10 C9 6, 5 7, 8 10 Z M12 10 C15 6, 19 7, 16 10 Z"
+							fill="var(--color-warning)"
+						/>
+					</svg>
+					{#if gateState === 'open'}
+						<span>
+							<strong class="text-secondary">Regalo di Natale del CO:</strong> candidature
+							straordinariamente riaperte{#if formattedCloseAtRome}
+								&nbsp;fino al <strong>{formattedCloseAtRome}</strong> (ora italiana){/if} — Buone Feste!
+						</span>
+					{:else}
+						<span>
+							<strong class="text-secondary">Regalo di Natale del CO:</strong> riapertura straordinaria
+							in arrivo!
+						</span>
+					{/if}
+				</div>
+			{/if}
 		</div>
 
 		<!-- BANNER MODALITÀ TESTING ATTIVA -->
@@ -1835,16 +1963,74 @@
 			{:else if gateState === 'before_open'}
 				<!-- STATO: CONTO ALLA ROVESCIA APERTURA AUTOMATICA -->
 				<div
-					class="rounded-2xl border border-primary/20 bg-base-100 shadow-lg mx-auto mb-8 max-w-3xl p-6 text-center sm:p-10"
+					class="border-primary/20 bg-base-100 relative mx-auto mb-8 max-w-3xl overflow-hidden rounded-2xl border p-6 pt-10 text-center shadow-lg sm:p-10 sm:pt-12"
 				>
+					<svg
+						viewBox="0 0 600 32"
+						class="pointer-events-none absolute inset-x-0 top-0 h-7 w-full"
+						aria-hidden="true"
+					>
+						<path
+							d="M-6 8 Q50 24 108 10 Q168 25 228 11 Q288 26 348 11 Q408 25 468 10 Q528 24 606 8"
+							fill="none"
+							stroke="var(--color-success)"
+							stroke-opacity="0.5"
+							stroke-width="1.6"
+						/>
+						<circle
+							id="cisf-form-garland-1"
+							cx="54"
+							cy="16"
+							r="3.2"
+							fill="var(--color-warning)"
+							class="cisf-form-twinkle"
+							style="animation-delay: 0s;"
+						/>
+						<circle
+							id="cisf-form-garland-2"
+							cx="162"
+							cy="18"
+							r="3.2"
+							fill="var(--color-primary)"
+							class="cisf-form-twinkle"
+							style="animation-delay: 0.45s;"
+						/>
+						<circle
+							id="cisf-form-garland-3"
+							cx="276"
+							cy="18"
+							r="3.2"
+							fill="var(--color-success)"
+							class="cisf-form-twinkle"
+							style="animation-delay: 0.9s;"
+						/>
+						<circle
+							id="cisf-form-garland-4"
+							cx="396"
+							cy="18"
+							r="3.2"
+							fill="var(--color-warning)"
+							class="cisf-form-twinkle"
+							style="animation-delay: 0.25s;"
+						/>
+						<circle
+							id="cisf-form-garland-5"
+							cx="510"
+							cy="17"
+							r="3.2"
+							fill="var(--color-primary)"
+							class="cisf-form-twinkle"
+							style="animation-delay: 0.7s;"
+						/>
+					</svg>
 					<div
 						class="mx-auto mb-4 inline-flex items-center gap-2 rounded-full border border-amber-300 bg-amber-50 px-3.5 py-1 text-sm font-bold text-amber-900"
 					>
-						<Clock class="size-3.5 text-primary" />
-						Apertura programmata
+						<Clock class="text-primary size-3.5" />
+						Riapertura natalizia programmata
 					</div>
-					<h2 class="text-2xl font-extrabold text-secondary sm:text-3xl">
-						Le candidature CISF27 apriranno presto!
+					<h2 class="text-secondary text-2xl font-extrabold sm:text-3xl">
+						Il regalo di Natale CISF27 sta per arrivare!
 					</h2>
 
 					{#if formattedOpenAtRome}
@@ -7185,6 +7371,28 @@
 					</ul>
 				</div>
 
+				<div
+					class="border-success/25 from-success/10 via-base-100 to-warning/10 text-base-content/80 mb-5 inline-flex max-w-full items-center gap-2.5 rounded-xl border bg-linear-to-r px-3.5 py-2.5 text-left text-xs leading-relaxed font-semibold sm:text-sm"
+				>
+					<svg
+						id="cisf-form-tree-icon"
+						viewBox="0 0 28 28"
+						class="size-6 shrink-0"
+						aria-hidden="true"
+					>
+						<rect x="12" y="21" width="4" height="5" rx="0.8" fill="var(--color-accent)" />
+						<path d="M14 5 L6 14 H22 Z" fill="var(--color-success)" />
+						<path d="M14 11 L4 22 H24 Z" fill="var(--color-success)" />
+						<circle cx="14" cy="4" r="2" fill="var(--color-warning)" />
+						<circle cx="10" cy="17" r="1.4" fill="var(--color-primary)" />
+						<circle cx="17.5" cy="18.5" r="1.4" fill="var(--color-warning)" />
+					</svg>
+					<span>
+						Buone Feste dal Comitato Organizzatore di CISF27 Bologna! Ci vediamo ad aprile sotto le
+						Due Torri.
+					</span>
+				</div>
+
 				<button
 					type="button"
 					onclick={closeSuccessAndRestart}
@@ -7490,3 +7698,59 @@
 		</div>
 	</dialog>
 </div>
+
+<style>
+	@keyframes cisf-form-snow {
+		0% {
+			transform: translate3d(0, -12%, 0) rotate(0deg);
+			opacity: 0;
+		}
+		15% {
+			opacity: 0.45;
+		}
+		85% {
+			opacity: 0.42;
+		}
+		100% {
+			transform: translate3d(var(--cisf-form-drift, 10px), 260px, 0) rotate(180deg);
+			opacity: 0;
+		}
+	}
+
+	@keyframes cisf-form-twinkle {
+		0%,
+		100% {
+			opacity: 1;
+		}
+		50% {
+			opacity: 0.35;
+		}
+	}
+
+	.cisf-form-flake {
+		position: absolute;
+		top: -1rem;
+		color: var(--color-info);
+		opacity: 0.4;
+		animation-name: cisf-form-snow;
+		animation-timing-function: linear;
+		animation-iteration-count: infinite;
+		will-change: transform, opacity;
+		user-select: none;
+	}
+
+	.cisf-form-twinkle {
+		animation: cisf-form-twinkle 2.5s ease-in-out infinite;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.cisf-form-flake,
+		.cisf-form-twinkle {
+			animation: none !important;
+		}
+
+		.cisf-form-flake {
+			display: none;
+		}
+	}
+</style>

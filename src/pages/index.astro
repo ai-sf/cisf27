@@ -242,9 +242,13 @@ const aboutCardEntries = [
 				<div class="animate-fade-in-up-d2 mb-14 px-2">
 					<RegistrationCountdown
 						client:load
+						reopenIso={home.registrationReopenIso}
 						deadlineIso={home.registrationDeadlineIso}
 						badgeLabel={home.deadlineBadge}
 						urgentBadgeLabel={home.deadlineUrgentBadge}
+						subtitle={home.deadlineSubtitle}
+						reopenBadgeLabel={home.deadlineReopenBadge}
+						reopenSubtitle={home.deadlineReopenSubtitle}
 						dateLabel={home.deadlineDate}
 						timeLabel={home.deadlineTime}
 						closedBadgeLabel={home.deadlineClosedBadge}
