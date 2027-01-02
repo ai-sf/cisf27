@@ -106,6 +106,13 @@
       "category": "sostenibilita",
       "image": "../assets/images/partners/plasticfreeemiliaromagna.png",
       "link": "https://ambiente.regione.emilia-romagna.it/it/rifiuti/rifiuti/economia-circolare/strategia-plasticfreer-1"
+    },
+    {
+      "name": "INAF - Istituto Nazionale di Astrofisica",
+      "shortName": "INAF",
+      "category": "patrocinio",
+      "image": "../assets/images/partners/inaf-fondo-trasparente.png",
+      "link": "http://www.inaf.it/it"
     }
   ]
 }
